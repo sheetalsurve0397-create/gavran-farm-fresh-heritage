@@ -1,0 +1,35 @@
+import { Button } from "@/components/ui/button";
+import type { Product } from "@/lib/content";
+import { ui } from "@/lib/content";
+import { useT } from "@/lib/i18n";
+import { whatsappLink } from "@/lib/site";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+
+export function ProductCard({ product }: { product: Product }) {
+  const t = useT();
+  const msg = `नमस्कार GavranFarm, मला "${product.name.mr}" (${product.name.en}) बद्दल अधिक माहिती हवी आहे.`;
+  return (
+    <article className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+      <div className="relative aspect-[4/3] overflow-hidden">
+        <img
+          src={product.image}
+          alt={product.name.en}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground shadow-soft">
+          {t({ mr: "लवकरच येत आहे (Coming Soon)", en: "Coming Soon" })}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-5">
+        <h3 className="text-2xl text-soil">{t(product.name)}</h3>
+        <p className="flex-1 text-muted-foreground">{t(product.desc)}</p>
+        <Button asChild variant="whatsapp" size="lg" className="mt-3 w-full">
+          <a href={whatsappLink(msg)} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon className="size-4" /> {t(ui.moreInfo)}
+          </a>
+        </Button>
+      </div>
+    </article>
+  );
+}
