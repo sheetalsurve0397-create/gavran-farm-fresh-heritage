@@ -4,7 +4,7 @@ import eggs from "@/assets/product-desi-eggs.jpg";
 import chicks1 from "@/assets/product-chicks-1day.jpg";
 import chicks15 from "@/assets/product-chicks-15day.jpg";
 import chicks30 from "@/assets/product-chicks-1month.jpg";
-import hero from "@/assets/hero-farm-sunrise.jpg";
+import heroPhoto from "@/assets/hero-farm-sunrise.jpg";
 
 export const nav: { to: "/" | "/about" | "/products" | "/demo" | "/contact"; label: T }[] = [
   { to: "/", label: { mr: "मुख्यपृष्ठ", en: "Home" } },
@@ -166,7 +166,7 @@ export const approach: { icon: "simple" | "clear" | "trust"; title: T; desc: T }
 ];
 
 export const gallery: { image: string; caption: T }[] = [
-  { image: hero, caption: { mr: "पहाटेच्या उन्हात मुक्त संचार", en: "Free roaming in the morning sun" } },
+  { image: heroPhoto, caption: { mr: "पहाटेच्या उन्हात मुक्त संचार", en: "Free roaming in the morning sun" } },
   { image: hens, caption: { mr: "आमच्या देशी कोंबड्या", en: "Our desi hens" } },
   { image: eggs, caption: { mr: "ताजी देशी अंडी", en: "Fresh desi eggs" } },
   { image: chicks1, caption: { mr: "नवीन पिल्ले", en: "Newly hatched chicks" } },

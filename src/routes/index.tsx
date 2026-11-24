@@ -121,7 +121,7 @@ function Index() {
           </div>
           <div>
             <h2 className="text-3xl text-soil md:text-4xl">{t(about.title)}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-foreground/85">{t(about.story)}</p>
+            <p className="mt-4 text-lg leading-relaxed text-foreground/85">{t(about.intro)}</p>
             <Button asChild variant="farm" size="xl" className="mt-7">
               <Link to="/about">
                 {t({ mr: "आमच्याबद्दल अधिक", en: "More About Us" })} <ArrowRight />

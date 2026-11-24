@@ -57,7 +57,7 @@ function AboutPage() {
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-primary">GavRan Farm</p>
             <h2 className="mt-2 text-3xl text-soil md:text-4xl">{t(about.title)}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-foreground/85">{t(about.story)}</p>
+            <p className="mt-5 text-lg leading-relaxed text-foreground/85">{t(about.intro)}</p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <div className="rounded-3xl bg-card p-6 shadow-soft">
