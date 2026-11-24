@@ -15,13 +15,13 @@ import { whatsappLink } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "GavranFarm — शुद्ध आणि नैसर्गिक गावरान कुक्कुटपालन" },
+      { title: "GavRan Farm — शुद्ध आणि नैसर्गिक गावरान कुक्कुटपालन" },
       {
         name: "description",
         content:
-          "वाडीकोतवडे, पाटण, सातारा येथील GavranFarm: अस्सल देशी कोंबड्या, शुद्ध देशी अंडी आणि निरोगी पिल्ले लवकरच.",
+          "वाडीकोतवडे, पाटण, सातारा येथील GavRan Farm: अस्सल देशी कोंबड्या, शुद्ध देशी अंडी आणि निरोगी पिल्ले लवकरच.",
       },
-      { property: "og:title", content: "GavranFarm — Pure & Natural Desi Poultry" },
+      { property: "og:title", content: "GavRan Farm — Pure & Natural Desi Poultry" },
       {
         property: "og:description",
         content: "Authentic desi chickens, pure eggs and healthy chicks — coming soon from Satara.",
@@ -66,7 +66,7 @@ function Index() {
                 </Link>
               </Button>
               <Button asChild variant="whatsapp" size="xl">
-                <a href={whatsappLink("नमस्कार GavranFarm, मला चौकशी करायची आहे.")} target="_blank" rel="noopener noreferrer">
+                <a href={whatsappLink("नमस्कार GavRan Farm, मला चौकशी करायची आहे.")} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className="size-5" /> {t(ui.whatsappEnquiry)}
                 </a>
               </Button>
@@ -79,7 +79,7 @@ function Index() {
       <section className="bg-grain py-20">
         <div className="mx-auto max-w-7xl px-4 lg:px-6">
           <SectionHeading
-            eyebrow={t({ mr: "का GavranFarm?", en: "Why GavranFarm?" })}
+            eyebrow={t({ mr: "का GavRan Farm?", en: "Why GavRan Farm?" })}
             title={t({ mr: "आमची वैशिष्ट्ये", en: "Our Features" })}
           />
           <Features />
@@ -111,7 +111,7 @@ function Index() {
           <div className="relative">
             <img
               src={founderImg}
-              alt="GavranFarm desi chickens"
+              alt="GavRan Farm desi chickens"
               loading="lazy"
               className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-lift"
             />

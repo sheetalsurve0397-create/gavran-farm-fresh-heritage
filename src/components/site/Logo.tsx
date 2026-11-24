@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils";
 export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; className?: string }) {
   const t = useT();
   return (
-    <Link to="/" className={cn("flex items-center gap-2.5", className)} aria-label="GavranFarm">
+    <Link to="/" className={cn("flex items-center gap-2.5", className)} aria-label="GavRan Farm">
       <img
         src={logoAsset.url}
-        alt="GavranFarm logo"
+        alt="GavRan Farm logo"
         width={56}
         height={56}
         className="h-12 w-12 rounded-full bg-card shadow-soft md:h-14 md:w-14"
@@ -22,7 +22,7 @@ export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; cl
             tone === "dark" ? "text-soil" : "text-cream",
           )}
         >
-          Gavran<span className="text-primary">Farm</span>
+          GavRan <span className="text-primary">Farm</span>
         </span>
         <span
           className={cn(

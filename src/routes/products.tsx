@@ -7,13 +7,13 @@ import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/products")({
   head: () => ({
     meta: [
-      { title: "उत्पादने | GavranFarm Products — Coming Soon" },
+      { title: "उत्पादने | GavRan Farm Products — Coming Soon" },
       {
         name: "description",
         content:
           "देशी कोंबड्या, शुद्ध देशी अंडी (६ व १२ चा बॉक्स), १ दिवस, १५ दिवस व १ महिन्याची पिल्ले — लवकरच येत आहे.",
       },
-      { property: "og:title", content: "GavranFarm Products — Desi Chickens, Eggs & Chicks" },
+      { property: "og:title", content: "GavRan Farm Products — Desi Chickens, Eggs & Chicks" },
       {
         property: "og:description",
         content: "Desi chickens, pure desi eggs and healthy chicks — coming soon. Enquire on WhatsApp.",

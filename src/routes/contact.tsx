@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { LogIn, MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { PageBanner } from "@/components/site/PageBanner";
@@ -9,17 +9,17 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { products, ui } from "@/lib/content";
 import { useT } from "@/lib/i18n";
-import { FARM_LOGIN_URL, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
+import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "संपर्क | Contact GavranFarm" },
+      { title: "संपर्क | Contact GavRan Farm" },
       {
         name: "description",
-        content: "GavranFarm शी संपर्क साधा: वाडीकोतवडे, ता. पाटण, जि. सातारा. WhatsApp: +91 9922566472.",
+        content: "GavRan Farm शी संपर्क साधा: वाडीकोतवडे, ता. पाटण, जि. सातारा. WhatsApp: +91 9922566472.",
       },
-      { property: "og:title", content: "Contact GavranFarm" },
+      { property: "og:title", content: "Contact GavRan Farm" },
       {
         property: "og:description",
         content: "Wadikotawade, Tal. Patan, Dist. Satara. WhatsApp +91 9922566472.",
@@ -42,7 +42,7 @@ function ContactPage() {
     e.preventDefault();
     const p = products.find((x) => x.id === product);
     const text = [
-      "नमस्कार GavranFarm,",
+      "नमस्कार GavRan Farm,",
       name && `नाव: ${name}`,
       village && `गाव: ${village}`,
       p && `उत्पादन: ${p.name.mr} (${p.name.en})`,
@@ -80,12 +80,12 @@ function ContactPage() {
             <div className="rounded-3xl bg-soil-gradient p-6 text-soil-foreground shadow-soft">
               <h3 className="text-xl text-gold">{t({ mr: "शेतकरी आहात?", en: "Are you a farmer?" })}</h3>
               <p className="mt-1 text-cream/90">
-                {t({ mr: "GavranFarm स्मार्ट अ‍ॅपमध्ये लॉगिन करा.", en: "Log in to the GavranFarm smart app." })}
+                {t({ mr: "GavRan Farm स्मार्ट अ‍ॅपमध्ये लॉगिन करा.", en: "Log in to the GavRan Farm smart app." })}
               </p>
               <Button asChild variant="gold" size="xl" className="mt-4">
-                <a href={FARM_LOGIN_URL} target="_blank" rel="noopener noreferrer">
+                <Link to="/dashboard">
                   <LogIn /> {t(ui.farmLogin)}
-                </a>
+                </Link>
               </Button>
             </div>
           </div>

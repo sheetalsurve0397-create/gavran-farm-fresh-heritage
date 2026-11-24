@@ -1,24 +1,23 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Egg, LogIn, Package, Syringe, Users } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { ui } from "@/lib/content";
 import { useT, type T } from "@/lib/i18n";
-import { FARM_LOGIN_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/demo")({
   head: () => ({
     meta: [
-      { title: "डेमो डॅशबोर्ड | GavranFarm Smart App Demo" },
+      { title: "डेमो डॅशबोर्ड | GavRan Farm Smart App Demo" },
       {
         name: "description",
-        content: "GavranFarm स्मार्ट अ‍ॅप डेमो: अंडी उत्पादन, खाद्य साठा आणि बॅच व्यवस्थापन एका डॅशबोर्डवर.",
+        content: "GavRan Farm स्मार्ट अ‍ॅप डेमो: अंडी उत्पादन, खाद्य साठा आणि बॅच व्यवस्थापन एका डॅशबोर्डवर.",
       },
-      { property: "og:title", content: "GavranFarm Smart App — Demo Dashboard" },
+      { property: "og:title", content: "GavRan Farm Smart App — Demo Dashboard" },
       {
         property: "og:description",
-        content: "See how farmers track egg production, feed stock and batches with the GavranFarm app.",
+        content: "See how farmers track egg production, feed stock and batches with the GavRan Farm app.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -68,7 +67,7 @@ function DemoPage() {
               {t({ mr: "डेमो डेटा", en: "Demo Data" })}
             </span>
             <h1 className="mt-3 text-3xl text-soil md:text-4xl">
-              {t({ mr: "GavranFarm स्मार्ट अ‍ॅप — डेमो डॅशबोर्ड", en: "GavranFarm Smart App — Demo Dashboard" })}
+              {t({ mr: "GavRan Farm स्मार्ट अ‍ॅप — डेमो डॅशबोर्ड", en: "GavRan Farm Smart App — Demo Dashboard" })}
             </h1>
             <p className="mt-2 text-muted-foreground">
               {t({
@@ -78,9 +77,9 @@ function DemoPage() {
             </p>
           </div>
           <Button asChild variant="soil" size="xl">
-            <a href={FARM_LOGIN_URL} target="_blank" rel="noopener noreferrer">
+            <Link to="/dashboard">
               <LogIn /> {t(ui.farmLogin)}
-            </a>
+            </Link>
           </Button>
         </div>
 

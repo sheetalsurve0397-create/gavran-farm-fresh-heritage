@@ -85,13 +85,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GavranFarm — Desi • Fresh • Healthy" },
+      { title: "GavRan Farm — Desi • Fresh • Healthy" },
       {
         name: "description",
-        content: "GavranFarm: शुद्ध आणि नैसर्गिक गावरान कुक्कुटपालन, वाडीकोतवडे, पाटण, सातारा.",
+        content: "GavRan Farm: शुद्ध आणि नैसर्गिक गावरान कुक्कुटपालन, वाडीकोतवडे, पाटण, सातारा.",
       },
-      { name: "author", content: "GavranFarm" },
-      { property: "og:title", content: "GavranFarm — Desi • Fresh • Healthy" },
+      { name: "author", content: "GavRan Farm" },
+      { property: "og:title", content: "GavRan Farm — Desi • Fresh • Healthy" },
       {
         property: "og:description",
         content: "Pure & natural desi poultry from Wadikotawade, Patan, Satara.",

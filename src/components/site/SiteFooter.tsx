@@ -3,7 +3,7 @@ import { MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { nav, ui } from "@/lib/content";
 import { useT } from "@/lib/i18n";
-import { FARM_LOGIN_URL, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
+import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 import logoAsset from "@/assets/gavranfarm-logo.jpg.asset.json";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
@@ -15,7 +15,7 @@ export function SiteFooter() {
         <div className="space-y-4">
           <img
             src={logoAsset.url}
-            alt="GavranFarm logo"
+            alt="GavRan Farm logo"
             width={128}
             height={128}
             loading="lazy"
@@ -38,9 +38,9 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
-              <a href={FARM_LOGIN_URL} target="_blank" rel="noopener noreferrer" className="text-cream/85 hover:text-gold">
+              <Link to="/dashboard" className="text-cream/85 hover:text-gold">
                 {t(ui.farmLogin)}
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
@@ -59,7 +59,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-cream/15 py-5 text-center text-sm text-cream/70">
-        © {new Date().getFullYear()} GavranFarm · Desi • Fresh • Healthy
+        © {new Date().getFullYear()} GavRan Farm · Desi • Fresh • Healthy
       </div>
     </footer>
   );

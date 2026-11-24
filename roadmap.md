@@ -1,5 +1,13 @@
-# GavranFarm roadmap
+# GavRan Farm roadmap
 - [x] Bilingual (मराठी/English) site: Home, About, Products, App Demo, Contact
-- [x] Use the uploaded GavranFarm logo in header, footer and browser icon
-- [ ] Restyle to match the user's reference screenshot (deep green + gold premium look, dashboard preview in hero)
-- [ ] Founder photo — waiting for the user to send it
+- [x] Use the uploaded logo in header, footer and browser icon
+- [ ] Brand name "GavRan Farm" everywhere + taglines
+- [ ] Hero photo shows whole landscape on mobile/tablet; solid cream header
+- [ ] Home: "डिजिटल क्रांती — GavRan Farm स्मार्ट अ‍ॅप" section under products (plans launching soon card)
+- [ ] Full About page: intro, farm photo carousel, founder, mission & vision, approach cards
+- [ ] Footer legal links + Privacy Policy and Terms pages
+- [ ] Customer reviews on homepage (submit → pending, approved shown publicly)
+- [ ] Admin dashboard: Manage Reviews (approve/delete) with pending-count badge
+- [ ] Total visitors counter in footer and admin dashboard
+- [ ] Founder photo and name — waiting for the user
+- [ ] Real farm photos for the carousel — waiting for the user

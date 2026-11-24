@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { nav, ui } from "@/lib/content";
 import { useT } from "@/lib/i18n";
-import { FARM_LOGIN_URL, whatsappLink } from "@/lib/site";
+import { whatsappLink } from "@/lib/site";
 import { LanguageToggle } from "./LanguageToggle";
 import { Logo } from "./Logo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -36,12 +36,12 @@ export function SiteHeader() {
         <div className="hidden items-center gap-2 lg:flex">
           <LanguageToggle />
           <Button asChild variant="soil" size="sm" className="h-9 px-4">
-            <a href={FARM_LOGIN_URL} target="_blank" rel="noopener noreferrer">
+            <Link to="/dashboard">
               <LogIn /> {t(ui.farmLogin)}
-            </a>
+            </Link>
           </Button>
           <Button asChild variant="whatsapp" size="sm" className="h-9 px-4">
-            <a href={whatsappLink("नमस्कार GavranFarm, मला चौकशी करायची आहे.")} target="_blank" rel="noopener noreferrer">
+            <a href={whatsappLink("नमस्कार GavRan Farm, मला चौकशी करायची आहे.")} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon className="size-4" /> {t(ui.whatsappEnquiry)}
             </a>
           </Button>
@@ -73,12 +73,12 @@ export function SiteHeader() {
               </div>
               <div className="mt-6 flex flex-col gap-3 px-1">
                 <Button asChild variant="soil" size="xl">
-                  <a href={FARM_LOGIN_URL} target="_blank" rel="noopener noreferrer">
+                  <Link to="/dashboard">
                     <LogIn /> {t(ui.farmLogin)}
-                  </a>
+                  </Link>
                 </Button>
                 <Button asChild variant="whatsapp" size="xl">
-                  <a href={whatsappLink("नमस्कार GavranFarm, मला चौकशी करायची आहे.")} target="_blank" rel="noopener noreferrer">
+                  <a href={whatsappLink("नमस्कार GavRan Farm, मला चौकशी करायची आहे.")} target="_blank" rel="noopener noreferrer">
                     <WhatsAppIcon className="size-5" /> {t(ui.whatsappEnquiry)}
                   </a>
                 </Button>

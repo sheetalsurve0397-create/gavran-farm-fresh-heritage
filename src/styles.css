@@ -8,7 +8,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* GavranFarm design system: golden yellow, fresh farm green, earthy brown, clean cream. */
+/* GavRan Farm design system: golden yellow, fresh farm green, earthy brown, clean cream. */
 
 @theme inline {
   --font-display: "Mukta", system-ui, sans-serif;

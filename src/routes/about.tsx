@@ -10,13 +10,13 @@ import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "आमच्याबद्दल | About GavranFarm" },
+      { title: "आमच्याबद्दल | About GavRan Farm" },
       {
         name: "description",
         content:
-          "वाडीकोतवडे, पाटण, सातारा येथे देशी व मुक्त संचार पद्धतीने कोंबड्यांचे संगोपन — GavranFarm ची कहाणी व व्हिजन.",
+          "वाडीकोतवडे, पाटण, सातारा येथे देशी व मुक्त संचार पद्धतीने कोंबड्यांचे संगोपन — GavRan Farm ची कहाणी व व्हिजन.",
       },
-      { property: "og:title", content: "About GavranFarm — Our Story & Vision" },
+      { property: "og:title", content: "About GavRan Farm — Our Story & Vision" },
       {
         property: "og:description",
         content: "Free-range desi poultry at Wadikotawade, Patan, Satara. Healthy chickens, prosperous farmers.",
@@ -50,12 +50,12 @@ function AboutPage() {
               </p>
             </div>
             <figcaption className="text-center text-sm text-muted-foreground">
-              {t({ mr: "संस्थापक, GavranFarm", en: "Founder, GavranFarm" })}
+              {t({ mr: "संस्थापक, GavRan Farm", en: "Founder, GavRan Farm" })}
             </figcaption>
           </figure>
 
           <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-primary">GavranFarm</p>
+            <p className="text-sm font-bold uppercase tracking-widest text-primary">GavRan Farm</p>
             <h2 className="mt-2 text-3xl text-soil md:text-4xl">{t(about.title)}</h2>
             <p className="mt-5 text-lg leading-relaxed text-foreground/85">{t(about.story)}</p>
 

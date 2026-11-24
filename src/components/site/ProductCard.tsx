@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function ProductCard({ product }: { product: Product }) {
   const t = useT();
-  const msg = `नमस्कार GavranFarm, मला "${product.name.mr}" (${product.name.en}) बद्दल अधिक माहिती हवी आहे.`;
+  const msg = `नमस्कार GavRan Farm, मला "${product.name.mr}" (${product.name.en}) बद्दल अधिक माहिती हवी आहे.`;
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
       <div className="relative aspect-[4/3] overflow-hidden">
