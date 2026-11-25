@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin } from "lucide-react";
+import { useVisitorCount } from "@/hooks/use-visitor-count";
+import { MapPin, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { nav, ui } from "@/lib/content";
 import { useT } from "@/lib/i18n";
@@ -9,8 +10,9 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function SiteFooter() {
   const t = useT();
+  const visitors = useVisitorCount();
   return (
-    <footer className="bg-soil-gradient text-soil-foreground">
+    <footer className="bg-forest text-forest-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-3 lg:px-6">
         <div className="space-y-4">
           <img
@@ -58,7 +60,14 @@ export function SiteFooter() {
           </Button>
         </div>
       </div>
-      <div className="border-t border-cream/15 py-5 text-center text-sm text-cream/70">
+      <div className="border-t border-cream/15 px-4 py-6 text-center text-sm text-cream/80">
+        <div className="mb-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <Link to="/about" className="hover:text-gold">{t({ mr: "आमच्याबद्दल", en: "About Us" })}</Link>
+          <Link to="/privacy" className="hover:text-gold">{t({ mr: "गोपनीयता धोरण", en: "Privacy Policy" })}</Link>
+          <Link to="/terms" className="hover:text-gold">{t({ mr: "अटी व शर्ती", en: "Terms" })}</Link>
+          <Link to="/contact" className="hover:text-gold">{t({ mr: "संपर्क", en: "Contact" })}</Link>
+        </div>
+        <p className="mb-4 flex items-center justify-center gap-2"><Eye className="size-4 text-gold" />{t({ mr: "एकूण भेटी", en: "Total Visitors" })}: <span className="min-w-8 font-bold text-gold" data-testid="visitor-count">{visitors ?? "—"}</span></p>
         © {new Date().getFullYear()} GavRan Farm · Desi • Fresh • Healthy
       </div>
     </footer>

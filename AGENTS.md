@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep bilingual legal text in a shared content module and render it through the shared legal page; this keeps the two legal routes consistent.
+- Use the existing Embla carousel for farm photos, and keep the home landscape image uncropped below desktop width; this preserves image inspection on small screens.
+- Public review submissions must use pendingReview and public reads must filter approved status; this keeps unmoderated content private.

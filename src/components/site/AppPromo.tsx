@@ -12,7 +12,8 @@ const icons = { batch: Layers, ledger: Calculator, vaccine: Syringe, report: Tre
 export function AppPromo() {
   const t = useT();
   return (
-    <div className="forest-rings relative overflow-hidden rounded-[2rem] bg-forest-gradient p-7 text-forest-foreground shadow-lift md:p-12">
+    <section className="relative overflow-hidden bg-forest py-16 text-forest-foreground">
+      <div className="mx-auto max-w-7xl px-4 lg:px-6">
       <div className="relative grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-center">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground">
@@ -24,7 +25,7 @@ export function AppPromo() {
             {smartApp.features.map((f) => {
               const Icon = icons[f.icon];
               return (
-                <li key={f.icon} className="flex gap-3 rounded-2xl border border-cream/10 bg-cream/5 p-4">
+                <li key={f.icon} className="flex gap-3 py-3">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gold-gradient text-gold-foreground">
                     <Icon className="size-5" />
                   </span>
@@ -38,12 +39,12 @@ export function AppPromo() {
           </ul>
         </div>
 
-        <div className="rounded-3xl bg-card p-7 text-card-foreground shadow-lift">
+        <div className="rounded-lg bg-card p-7 text-card-foreground shadow-lift">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-secondary-foreground">
             <Sparkles className="size-3.5 text-primary" /> {t(smartApp.plansBadge)}
           </span>
           <h3 className="mt-4 text-2xl text-primary">{t(smartApp.plansTitle)}</h3>
-          <p className="mt-1 text-sm font-semibold text-muted-foreground">(Plans Launching Soon)</p>
+
           <p className="mt-3 text-muted-foreground">{t(smartApp.plansBody)}</p>
           <div className="mt-6 flex flex-col gap-3">
             <Button asChild variant="whatsapp" size="xl">
@@ -70,6 +71,7 @@ export function AppPromo() {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </section>
   );
 }

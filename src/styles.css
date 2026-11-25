@@ -163,7 +163,7 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 800;
-    letter-spacing: -0.005em;
+    letter-spacing: 0;
   }
 }
 
@@ -263,4 +263,15 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Preserve the complete landscape photograph on phones and tablets. */
+@media (max-width: 1023px) {
+  .home-hero-photo { position: relative; inset: auto; width: 100%; height: auto; object-fit: contain; }
+  .home-hero-overlay { display: none; }
+  .home-hero-copy { min-height: 0; padding-top: 2rem; padding-bottom: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-rise { animation: none; }
 }

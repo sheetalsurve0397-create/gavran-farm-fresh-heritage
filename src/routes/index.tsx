@@ -9,6 +9,8 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import { about, hero, products, ui } from "@/lib/content";
+import { Reviews } from "@/components/site/Reviews";
+import { approvedReviewsQuery } from "@/lib/reviews.queries";
 import { useT } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/site";
 
@@ -30,6 +32,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(approvedReviewsQuery()),
   component: Index,
 });
 
@@ -38,20 +41,20 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden">
+      <section className="home-hero relative isolate overflow-hidden bg-forest text-forest-foreground">
         <img
           src={heroImg}
           alt="Desi chickens roaming free at sunrise with a basket of eggs"
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-[65%_center]"
+          className="home-hero-photo absolute inset-0 -z-10 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 -z-10 bg-sunrise-overlay" />
-        <div className="mx-auto flex min-h-[78vh] max-w-7xl items-end px-4 pb-16 pt-28 md:items-center md:pb-24 lg:px-6">
+        <div className="home-hero-overlay absolute inset-0 -z-10 bg-sunrise-overlay" />
+        <div className="home-hero-copy mx-auto flex min-h-[70vh] max-w-7xl items-center px-4 py-16 lg:px-6">
           <div className="max-w-2xl">
             <span className="animate-rise inline-flex items-center gap-2 rounded-full bg-gold px-4 py-1.5 text-sm font-bold text-gold-foreground shadow-soft">
               {t(ui.tagline)}
             </span>
             <h1 className="animate-rise mt-5 text-4xl leading-tight text-cream drop-shadow md:text-6xl">
-              {t(hero.title)}
+              <span className="block text-gold">GavRan Farm</span><span className="mt-2 block text-3xl md:text-4xl">{t(hero.title)}</span>
             </h1>
             <p className="animate-rise mt-4 font-display text-2xl text-gold md:text-3xl">
               {t(hero.subtitle)}
@@ -105,6 +108,8 @@ function Index() {
         </div>
       </section>
 
+      <AppPromo />
+
       {/* About teaser */}
       <section className="bg-secondary/60 py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 md:grid-cols-2 lg:px-6">
@@ -131,12 +136,7 @@ function Index() {
         </div>
       </section>
 
-      {/* App promo */}
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-4 lg:px-6">
-          <AppPromo />
-        </div>
-      </section>
+      <section className="bg-grain py-16"><div className="mx-auto max-w-7xl px-4 lg:px-6"><Reviews /></div></section>
     </>
   );
 }

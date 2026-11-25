@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useT } from "@/lib/i18n";
-import { reviewSchema } from "@/lib/reviews";
+import { pendingReview, reviewSchema } from "@/lib/reviews";
 import { approvedReviewsQuery } from "@/lib/reviews.queries";
 import { SectionHeading } from "./PageBanner";
 import { StarPicker, Stars } from "./StarRating";
@@ -24,7 +24,7 @@ export function Reviews() {
           title={t({ mr: "आमचे ग्राहक काय म्हणतात", en: "What our customers say" })}
         />
         {reviews.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-border bg-card/70 p-10 text-center text-muted-foreground">
+          <div className="rounded-lg border border-dashed border-border bg-card/70 p-10 text-center text-muted-foreground">
             <MessageSquareHeart className="mx-auto size-10 text-primary" />
             <p className="mt-3 text-lg">
               {t({
@@ -36,7 +36,7 @@ export function Reviews() {
         ) : (
           <ul className="grid gap-5 sm:grid-cols-2">
             {reviews.map((r) => (
-              <li key={r.id} className="flex flex-col rounded-3xl bg-card p-6 shadow-soft">
+              <li key={r.id} className="flex flex-col rounded-lg bg-card p-6 shadow-soft">
                 <Quote className="size-7 text-gold" />
                 <p className="mt-2 flex-1 text-foreground/85">{r.comment}</p>
                 <div className="mt-4 flex items-end justify-between gap-3 border-t border-border pt-4">
@@ -79,7 +79,7 @@ function ReviewForm() {
       return;
     }
     setState("sending");
-    const { error: insertError } = await supabase.from("reviews").insert(parsed.data);
+    const { error: insertError } = await supabase.from("reviews").insert(pendingReview(parsed.data));
     if (insertError) {
       setState("idle");
       setError(t({ mr: "अभिप्राय पाठवता आला नाही. पुन्हा प्रयत्न करा.", en: "Could not send your review. Please try again." }));
@@ -93,7 +93,7 @@ function ReviewForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} className="h-fit space-y-4 rounded-[2rem] bg-card p-7 shadow-lift">
+    <form onSubmit={onSubmit} className="h-fit space-y-4 rounded-lg bg-card p-7 shadow-lift">
       <h3 className="text-2xl text-primary">{t({ mr: "तुमचा अभिप्राय द्या", en: "Write a Review" })}</h3>
       {state === "done" ? (
         <div role="status" className="rounded-2xl bg-secondary p-5 text-secondary-foreground">

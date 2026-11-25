@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Camera, Eye, Sprout } from "lucide-react";
-import farmImg from "@/assets/product-chicks-1month.jpg";
+import { Camera, Eye, Sprout, ShieldCheck, ScanEye } from "lucide-react";
+import { FarmGallery } from "@/components/site/FarmGallery";
 import { AppPromo } from "@/components/site/AppPromo";
 import { Features } from "@/components/site/Features";
 import { PageBanner, SectionHeading } from "@/components/site/PageBanner";
-import { about, ui } from "@/lib/content";
+import { about, ui, approach, missionVision } from "@/lib/content";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/about")({
@@ -30,80 +30,27 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   const t = useT();
-  return (
-    <>
-      <PageBanner title={t({ mr: "आमच्याबद्दल", en: "About Us" })} subtitle={t(ui.address)} />
-
-      <section className="py-20">
-        <div className="mx-auto grid max-w-7xl items-start gap-12 px-4 md:grid-cols-[1fr_1.1fr] lg:px-6">
-          {/* Founder photo placeholder */}
-          <figure className="space-y-3">
-            <div className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 rounded-[2rem] border-2 border-dashed border-soil/40 bg-secondary/70 text-center text-muted-foreground">
-              <div className="flex size-20 items-center justify-center rounded-full bg-card shadow-soft">
-                <Camera className="size-9 text-soil" />
-              </div>
-              <p className="font-display text-xl text-soil">
-                {t({ mr: "संस्थापकांचा फोटो", en: "Founder's Photo" })}
-              </p>
-              <p className="max-w-[16rem] text-sm">
-                {t({ mr: "येथे तुमचा फोटो लावला जाईल", en: "Your photo will be placed here" })}
-              </p>
-            </div>
-            <figcaption className="text-center text-sm text-muted-foreground">
-              {t({ mr: "संस्थापक, GavRan Farm", en: "Founder, GavRan Farm" })}
-            </figcaption>
-          </figure>
-
-          <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-primary">GavRan Farm</p>
-            <h2 className="mt-2 text-3xl text-soil md:text-4xl">{t(about.title)}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-foreground/85">{t(about.intro)}</p>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-3xl bg-card p-6 shadow-soft">
-                <Sprout className="size-8 text-primary" />
-                <h3 className="mt-3 text-xl text-soil">{t({ mr: "आमची पद्धत", en: "Our Way" })}</h3>
-                <p className="mt-2 text-muted-foreground">
-                  {t({
-                    mr: "देशी जाती, नैसर्गिक खाद्य आणि मोकळ्या शेतात मुक्त संचार.",
-                    en: "Native breeds, natural feed and free roaming in open fields.",
-                  })}
-                </p>
-              </div>
-              <div className="rounded-3xl bg-field p-6 text-primary-foreground shadow-soft">
-                <Eye className="size-8 text-gold" />
-                <h3 className="mt-3 text-xl">{t({ mr: "आमचे व्हिजन", en: "Our Vision" })}</h3>
-                <p className="mt-2 text-primary-foreground/90">
-                  {t({
-                    mr: "निरोगी कोंबड्या आणि समृद्ध शेतकरी.",
-                    en: "Healthy chickens and prosperous farmers.",
-                  })}
-                </p>
-              </div>
-            </div>
-
-            <img
-              src={farmImg}
-              alt="Young desi chickens free ranging"
-              loading="lazy"
-              className="mt-8 aspect-[16/9] w-full rounded-3xl object-cover shadow-soft"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-grain py-20">
-        <div className="mx-auto max-w-7xl px-4 lg:px-6">
-          <SectionHeading title={t({ mr: "आमची वैशिष्ट्ये", en: "Our Features" })} />
-          <Features />
-        </div>
-      </section>
-
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-4 lg:px-6">
-          <AppPromo />
-        </div>
-      </section>
-    </>
-  );
+  const icons = { simple: Sprout, clear: ScanEye, trust: ShieldCheck };
+  return <>
+    <PageBanner title={t({ mr: "आमच्याबद्दल", en: "About Us" })} subtitle={t(ui.address)} />
+    <section className="mx-auto max-w-7xl px-4 py-16 lg:px-6">
+      <p className="font-bold text-primary">GavRan Farm · Desi • Fresh • Healthy</p>
+      <h1 className="mt-3 max-w-3xl text-3xl text-primary md:text-4xl">{t(about.title)}</h1>
+      <div className="mt-6 grid gap-6 text-lg leading-relaxed md:grid-cols-2"><p>{t(about.intro)}</p><p>{t(about.purpose)}</p></div>
+      <div className="mt-14"><FarmGallery /></div>
+    </section>
+    <section className="bg-secondary/60 py-16"><div className="mx-auto max-w-7xl px-4 lg:px-6">
+      <SectionHeading title={t({ mr: "या दृष्टिकोनामागील व्यक्ती", en: "The Person Behind the Vision" })} />
+      <div className="grid items-center gap-8 md:grid-cols-[280px_1fr]">
+        <div className="flex aspect-square items-center justify-center rounded-lg border-2 border-dashed border-border bg-background" aria-label={t({ mr: "संस्थापकांचा फोटो", en: "Founder's photo" })}><Camera className="size-12 text-soil/50" /></div>
+        <div><p className="font-bold text-primary">{t({ mr: "संस्थापक, GavRan Farm", en: "Founder, GavRan Farm" })}</p><p className="mt-3 text-lg">{t({ mr: "गावरान कुक्कुटपालन आणि शेतकऱ्यांसाठी सोप्या तंत्रज्ञानाच्या ध्यासातून उभा राहिलेला उपक्रम.", en: "An initiative driven by a passion for desi poultry and simple technology for farmers." })}</p><blockquote className="mt-6 border-l-4 border-gold pl-5 font-accent text-xl leading-relaxed text-primary">“{t(about.founderQuote)}”</blockquote></div>
+      </div>
+    </div></section>
+    <section className="mx-auto max-w-7xl px-4 py-16 lg:px-6">
+      <SectionHeading title={t({ mr: "आमचे ध्येय आणि दूरदृष्टी", en: "Our Mission & Vision" })} />
+      <div className="grid gap-6 md:grid-cols-2">{missionVision.map((item, i) => <article key={item.no} className={i === 0 ? "rounded-lg border border-border bg-card p-8" : "rounded-lg bg-primary p-8 text-primary-foreground"}><span className={i === 0 ? "font-display text-4xl text-soil" : "font-display text-4xl text-gold"}>{item.no}</span><h2 className="mt-4 text-2xl">{t(item.title)}</h2><p className="mt-3 text-lg leading-relaxed">{t(item.desc)}</p></article>)}</div>
+      <div className="mt-16"><SectionHeading title={t({ mr: "आमचा दृष्टिकोन", en: "Our Approach" })} /><div className="grid gap-6 md:grid-cols-3">{approach.map((item) => { const Icon = icons[item.icon]; return <article key={item.icon} className="rounded-lg border border-border bg-card p-6"><Icon className="size-8 text-primary" /><h3 className="mt-4 text-xl text-primary">{t(item.title)}</h3><p className="mt-2 text-muted-foreground">{t(item.desc)}</p></article>; })}</div></div>
+    </section>
+    <AppPromo />
+  </>;
 }

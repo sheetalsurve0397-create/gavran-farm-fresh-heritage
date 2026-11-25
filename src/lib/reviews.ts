@@ -23,3 +23,8 @@ export type PublicReview = {
 export function countPending(reviews: { status: string }[]): number {
   return reviews.filter((r) => r.status === "pending").length;
 }
+
+/** Always force public submissions into the moderation queue. */
+export function pendingReview(input: ReviewInput) {
+  return { ...reviewSchema.parse(input), status: "pending" as const };
+}
