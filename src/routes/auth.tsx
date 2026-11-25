@@ -34,10 +34,7 @@ function AuthPage() {
   useEffect(() => {
     const go = () => navigate({ to: "/dashboard", replace: true });
     void supabase.auth.getSession().then(({ data }) => data.session && go());
-    const { data } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session) go();
-    });
-    return () => data.subscription.unsubscribe();
+
   }, [navigate]);
 
   const onSubmit = async (e: FormEvent) => {

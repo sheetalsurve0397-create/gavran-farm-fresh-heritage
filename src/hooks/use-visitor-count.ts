@@ -1,25 +1,33 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { visitorOperation } from "@/lib/visitor-count";
 
 const SESSION_KEY = "gavranfarm-visit-recorded";
+const queryKey = ["visitor-count"];
+// Created only in a browser effect, never during SSR. Coalesce StrictMode mounts.
+let recording: Promise<number | null> | null = null;
 
-/** Records one visit per browser session and returns the site-wide total. */
 export function useVisitorCount(record = true) {
-  const [count, setCount] = useState<number | null>(null);
+  const qc = useQueryClient();
+  const { data } = useQuery({ queryKey, queryFn: async () => {
+    const { data, error } = await supabase.rpc("get_visit_count");
+    if (error) throw error;
+    return data;
+  }, staleTime: 30_000 });
   useEffect(() => {
-    let cancelled = false;
-    const run = async () => {
-      const already = window.sessionStorage.getItem(SESSION_KEY) === "1";
-      const fn = record && !already ? "record_visit" : "get_visit_count";
-      const { data, error } = await supabase.rpc(fn);
-      if (error) return;
-      if (fn === "record_visit") window.sessionStorage.setItem(SESSION_KEY, "1");
-      if (!cancelled && typeof data === "number") setCount(data);
-    };
-    void run();
-    return () => {
-      cancelled = true;
-    };
-  }, [record]);
-  return count;
+    if (!record) return;
+    let already: boolean;
+    try { already = window.sessionStorage.getItem(SESSION_KEY) === "1"; }
+    catch { return; }
+    if (visitorOperation(record, already) !== "record_visit") return;
+    if (!recording) recording = (async () => {
+      const { data, error } = await supabase.rpc("record_visit");
+      if (error) return null;
+      try { window.sessionStorage.setItem(SESSION_KEY, "1"); } catch { /* Browser storage may be disabled. */ }
+      return data;
+    })().finally(() => { recording = null; });
+    void recording.then((total) => { if (typeof total === "number") qc.setQueryData(queryKey, total); });
+  }, [record, qc]);
+  return data ?? null;
 }

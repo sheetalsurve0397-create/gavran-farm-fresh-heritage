@@ -32,3 +32,4 @@ use the editor.
 - Keep bilingual legal text in a shared content module and render it through the shared legal page; this keeps the two legal routes consistent.
 - Use the existing Embla carousel for farm photos, and keep the home landscape image uncropped below desktop width; this preserves image inspection on small screens.
 - Public review submissions must use pendingReview and public reads must filter approved status; this keeps unmoderated content private.
+- Subscribe to identity-changing auth events once in the root shell, and share visitor totals through React Query; this avoids duplicate listeners and inconsistent counters.
