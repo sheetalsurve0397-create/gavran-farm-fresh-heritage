@@ -33,3 +33,5 @@ use the editor.
 - Use the existing Embla carousel for farm photos, and keep the home landscape image uncropped below desktop width; this preserves image inspection on small screens.
 - Public review submissions must use pendingReview and public reads must filter approved status; this keeps unmoderated content private.
 - Subscribe to identity-changing auth events once in the root shell, and share visitor totals through React Query; this avoids duplicate listeners and inconsistent counters.
+- Use FARM_ADDRESS from the shared site module for farm contact details, enquiries, and future invoices; one source prevents inconsistent addresses.
+- Keep logo-derived browser and mobile icons in public and link them through root head metadata and a web manifest; mobile launchers require explicit icon sizes.

@@ -1,3 +1,4 @@
+import { FARM_ADDRESS } from "@/lib/site";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -89,13 +90,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "GavRan Farm — Desi • Fresh • Healthy" },
       {
         name: "description",
-        content: "GavRan Farm: शुद्ध आणि नैसर्गिक गावरान कुक्कुटपालन, वाडीकोतवडे, पाटण, सातारा.",
+        content: `GavRan Farm: शुद्ध आणि नैसर्गिक गावरान कुक्कुटपालन, ${FARM_ADDRESS.mr}.`,
       },
       { name: "author", content: "GavRan Farm" },
       { property: "og:title", content: "GavRan Farm — Desi • Fresh • Healthy" },
       {
         property: "og:description",
-        content: "Pure & natural desi poultry from Wadikotawade, Patan, Satara.",
+        content: `Pure & natural desi poultry from ${FARM_ADDRESS.en}.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -105,7 +106,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "icon", type: "image/png", sizes: "64x64", href: "/favicon.png?v=2" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

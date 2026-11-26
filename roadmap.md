@@ -1,4 +1,7 @@
 # GavRan Farm roadmap
+- [x] Set circular logo for browser, Apple, and mobile home-screen icons
+- [x] Standardize complete address across existing pages and enquiry form; PDF invoices are not present in this app
+- [x] Save verified icon and address updates and submit for publishing
 - [x] Bilingual (मराठी/English) site: Home, About, Products, App Demo, Contact
 - [x] Use the uploaded logo in header, footer and browser icon
 - [x] Brand name "GavRan Farm" everywhere + taglines

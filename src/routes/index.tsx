@@ -1,3 +1,4 @@
+import { FARM_ADDRESS } from "@/lib/site";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin } from "lucide-react";
 import heroImg from "@/assets/hero-farm-sunrise.jpg";
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "वाडीकोतवडे, पाटण, सातारा येथील GavRan Farm: अस्सल देशी कोंबड्या, शुद्ध देशी अंडी आणि निरोगी पिल्ले लवकरच.",
+          `${FARM_ADDRESS.mr} येथील GavRan Farm: अस्सल देशी कोंबड्या, शुद्ध देशी अंडी आणि निरोगी पिल्ले लवकरच.`,
       },
       { property: "og:title", content: "GavRan Farm — Pure & Natural Desi Poultry" },
       {

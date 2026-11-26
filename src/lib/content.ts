@@ -1,3 +1,4 @@
+import { FARM_ADDRESS } from "./site";
 import type { T } from "./i18n";
 import hens from "@/assets/product-desi-hens.jpg";
 import eggs from "@/assets/product-desi-eggs.jpg";
@@ -23,7 +24,7 @@ export const ui = {
   moreInfo: { mr: "अधिक माहिती / WhatsApp चौकशी", en: "More Info / WhatsApp Enquiry" },
   viewProducts: { mr: "उत्पादने पहा", en: "View Products" },
   viewDemo: { mr: "डेमो डॅशबोर्ड पहा", en: "View Demo Dashboard" },
-  address: { mr: "वाडीकोतवडे, ता. पाटण, जि. सातारा.", en: "Wadikotawade, Tal. Patan, Dist. Satara." },
+  address: FARM_ADDRESS,
   footerSlogan: {
     mr: "निरोगी कोंबड्या... समृद्ध शेतकरी...",
     en: "Healthy Chicken... Happy Life...",
@@ -34,8 +35,8 @@ export const hero = {
   title: { mr: "शुद्ध आणि नैसर्गिक गावरान कुक्कुटपालन", en: "Pure & Natural Gavran Poultry Farming" },
   subtitle: { mr: "मातीचा सुगंध, शुद्धतेची हमी!", en: "The scent of the soil, the promise of purity!" },
   body: {
-    mr: "वाडीकोतवडे, ता. पाटण, जि. सातारा येथील आमच्या नैसर्गिक फार्मवर लवकरच उपलब्ध होत आहेत अस्सल देशी कोंबड्या, शुद्ध अंडी आणि निरोगी पिल्ले.",
-    en: "Authentic desi chickens, pure eggs and healthy chicks are coming soon from our natural farm at Wadikotawade, Tal. Patan, Dist. Satara.",
+    mr: `${FARM_ADDRESS.mr} येथील आमच्या नैसर्गिक फार्मवर लवकरच उपलब्ध होत आहेत अस्सल देशी कोंबड्या, शुद्ध अंडी आणि निरोगी पिल्ले.`,
+    en: `Authentic desi chickens, pure eggs and healthy chicks are coming soon from our natural farm at ${FARM_ADDRESS.en}.`,
   },
 };
 
@@ -115,12 +116,12 @@ export const features: { icon: "leaf" | "shield" | "sun" | "heart"; title: T; de
 export const about = {
   title: { mr: "मातीशी नातं. तंत्रज्ञानाची साथ.", en: "Rooted in the soil. Backed by technology." },
   intro: {
-    mr: "वाडीकोतवडे, ता. पाटण, जि. सातारा येथील आपल्या मातीशी जोडलेले राहून ग्राहकांना १००% शुद्ध, केमिकल-मुक्त व पौष्टिक गावरान उत्पादने उपलब्ध करून देण्याच्या ध्यासातून 'GavRan Farm' ची उभारणी केली आहे. पारंपरिक गावरान कुक्कुटपालनाला आधुनिक तंत्रज्ञानाची (GavRan Farm App) जोड देऊन स्वच्छ आणि निरोगी वातावरणात संगोपन करणे, हेच आमचे वैशिष्ट्य आहे.",
-    en: "GavRan Farm was built at Wadikotawade, Tal. Patan, Dist. Satara, staying connected to our soil, with one passion: to bring customers 100% pure, chemical-free and nutritious gavran (desi) products. What sets us apart is raising our birds in a clean, healthy environment by pairing traditional gavran poultry farming with modern technology (the GavRan Farm App).",
+    mr: `${FARM_ADDRESS.mr} येथील आपल्या मातीशी जोडलेले राहून ग्राहकांना १००% शुद्ध, केमिकल-मुक्त व पौष्टिक गावरान उत्पादने उपलब्ध करून देण्याच्या ध्यासातून 'GavRan Farm' ची उभारणी केली आहे. पारंपरिक गावरान कुक्कुटपालनाला आधुनिक तंत्रज्ञानाची (GavRan Farm App) जोड देऊन स्वच्छ आणि निरोगी वातावरणात संगोपन करणे, हेच आमचे वैशिष्ट्य आहे.`,
+    en: `GavRan Farm was built at ${FARM_ADDRESS.en}, staying connected to our soil, with one passion: to bring customers 100% pure, chemical-free and nutritious gavran (desi) products. What sets us apart is raising our birds in a clean, healthy environment by pairing traditional gavran poultry farming with modern technology (the GavRan Farm App).`,
   },
   purpose: {
-    mr: "वाडीकोतवडे, ता. पाटण, जि. सातारा येथील मुळाशी आणि गावरान कुक्कुटपालनाच्या आवडीशी जोडलेला 'GavRan Farm' हा उपक्रम आहे. ग्राहकांना १००% शुद्ध गावरान उत्पादने आणि शेतकऱ्यांना सोपी डिजिटल साधने उपलब्ध करून देणे हा आमचा उद्देश आहे.",
-    en: "GavRan Farm is rooted in Wadikotawade, Tal. Patan, Dist. Satara, and in a love for gavran poultry farming. Our purpose is to give customers 100% pure gavran products and give farmers simple digital tools.",
+    mr: `${FARM_ADDRESS.mr} येथील मुळाशी आणि गावरान कुक्कुटपालनाच्या आवडीशी जोडलेला 'GavRan Farm' हा उपक्रम आहे. ग्राहकांना १००% शुद्ध गावरान उत्पादने आणि शेतकऱ्यांना सोपी डिजिटल साधने उपलब्ध करून देणे हा आमचा उद्देश आहे.`,
+    en: `GavRan Farm is rooted in ${FARM_ADDRESS.en}, and in a love for gavran poultry farming. Our purpose is to give customers 100% pure gavran products and give farmers simple digital tools.`,
   },
   founderQuote: {
     mr: "शेतकऱ्यांची मेहनत महत्त्वाची आहे; तंत्रज्ञानाने ती अधिक व्यवस्थित आणि समजायला सोपी व्हावी.",

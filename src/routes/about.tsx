@@ -1,3 +1,4 @@
+import { FARM_ADDRESS } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { Camera, Eye, Sprout, ShieldCheck, ScanEye } from "lucide-react";
 import { FarmGallery } from "@/components/site/FarmGallery";
@@ -14,12 +15,12 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "वाडीकोतवडे, पाटण, सातारा येथे देशी व मुक्त संचार पद्धतीने कोंबड्यांचे संगोपन — GavRan Farm ची कहाणी व व्हिजन.",
+          `${FARM_ADDRESS.mr} येथे देशी व मुक्त संचार पद्धतीने कोंबड्यांचे संगोपन — GavRan Farm ची कहाणी व व्हिजन.`,
       },
       { property: "og:title", content: "About GavRan Farm — Our Story & Vision" },
       {
         property: "og:description",
-        content: "Free-range desi poultry at Wadikotawade, Patan, Satara. Healthy chickens, prosperous farmers.",
+        content: `Free-range desi poultry at ${FARM_ADDRESS.en}. Healthy chickens, prosperous farmers.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

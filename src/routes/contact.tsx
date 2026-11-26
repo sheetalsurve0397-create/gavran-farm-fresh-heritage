@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { products, ui } from "@/lib/content";
 import { useT } from "@/lib/i18n";
-import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
+import { FARM_ADDRESS, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -17,12 +17,12 @@ export const Route = createFileRoute("/contact")({
       { title: "संपर्क | Contact GavRan Farm" },
       {
         name: "description",
-        content: "GavRan Farm शी संपर्क साधा: वाडीकोतवडे, ता. पाटण, जि. सातारा. WhatsApp: +91 9922566472.",
+        content: `GavRan Farm शी संपर्क साधा: ${FARM_ADDRESS.mr}. WhatsApp: +91 9922566472.`,
       },
       { property: "og:title", content: "Contact GavRan Farm" },
       {
         property: "og:description",
-        content: "Wadikotawade, Tal. Patan, Dist. Satara. WhatsApp +91 9922566472.",
+        content: `${FARM_ADDRESS.en}. WhatsApp +91 9922566472.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -43,6 +43,7 @@ function ContactPage() {
     const p = products.find((x) => x.id === product);
     const text = [
       "नमस्कार GavRan Farm,",
+      `फार्म पत्ता: ${FARM_ADDRESS.mr}`,
       name && `नाव: ${name}`,
       village && `गाव: ${village}`,
       p && `उत्पादन: ${p.name.mr} (${p.name.en})`,
@@ -93,6 +94,7 @@ function ContactPage() {
           <form onSubmit={onSubmit} className="space-y-5 rounded-[2rem] bg-card p-7 shadow-lift md:p-9">
             <div>
               <h2 className="text-3xl text-soil">{t({ mr: "चौकशी पाठवा", en: "Send an Enquiry" })}</h2>
+              <p className="mt-2 text-sm text-muted-foreground">GavRan Farm · {t(FARM_ADDRESS)}</p>
               <p className="mt-1 text-muted-foreground">
                 {t({
                   mr: "माहिती भरा — तुमचा संदेश थेट WhatsApp वर उघडेल.",

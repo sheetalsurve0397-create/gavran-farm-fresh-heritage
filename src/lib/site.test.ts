@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { whatsappLink } from "./site";
+import { FARM_ADDRESS, whatsappLink } from "./site";
 
 describe("site links", () => {
+  it("uses the complete official farm address", () => {
+    expect(FARM_ADDRESS.mr).toBe("मु. पो. वाडीकोतावडे, ता. पाटण, जिल्हा सातारा");
+    expect(FARM_ADDRESS.en).toBe("At & Post Wadikotawade, Tal. Patan, District Satara");
+  });
   it("WhatsApp enquiries go to +91 9922566472", () => {
     expect(whatsappLink()).toBe("https://wa.me/919922566472");
   });
