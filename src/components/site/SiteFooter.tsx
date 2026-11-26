@@ -13,7 +13,7 @@ export function SiteFooter() {
   const visitors = useVisitorCount();
   return (
     <footer className="bg-forest text-forest-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-3 lg:px-6">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 xl:grid-cols-3 lg:px-6">
         <div className="space-y-4">
           <img
             src={logoAsset.url}
@@ -53,7 +53,7 @@ export function SiteFooter() {
             <MapPin className="mt-0.5 size-5 shrink-0 text-gold" />
             {t(ui.address)}
           </p>
-          <Button asChild variant="whatsapp" size="xl">
+          <Button asChild variant="whatsapp" size="xl" className="h-auto min-h-13 max-w-full whitespace-normal px-4 py-3">
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon className="size-5" /> WhatsApp: {WHATSAPP_DISPLAY}
             </a>

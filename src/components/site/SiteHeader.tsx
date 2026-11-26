@@ -19,7 +19,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 py-2.5 lg:px-6">
         <Logo />
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
           {nav.map((item) => (
             <Link
               key={item.to}
@@ -33,7 +33,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <LanguageToggle />
           <Button asChild variant="soil" size="sm" className="h-9 px-4">
             <Link to="/dashboard">
@@ -47,7 +47,7 @@ export function SiteHeader() {
           </Button>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <LanguageToggle className="text-xs" />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>

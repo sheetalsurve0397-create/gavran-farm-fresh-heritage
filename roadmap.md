@@ -1,13 +1,14 @@
 # GavRan Farm roadmap
 - [x] Bilingual (मराठी/English) site: Home, About, Products, App Demo, Contact
 - [x] Use the uploaded logo in header, footer and browser icon
-- [ ] Brand name "GavRan Farm" everywhere + taglines
-- [ ] Hero photo shows whole landscape on mobile/tablet; solid cream header
-- [ ] Home: "डिजिटल क्रांती — GavRan Farm स्मार्ट अ‍ॅप" section under products (plans launching soon card)
-- [ ] Full About page: intro, farm photo carousel, founder, mission & vision, approach cards
-- [ ] Footer legal links + Privacy Policy and Terms pages
-- [ ] Customer reviews on homepage (submit → pending, approved shown publicly)
-- [ ] Admin dashboard: Manage Reviews (approve/delete) with pending-count badge
-- [ ] Total visitors counter in footer and admin dashboard
+- [x] Brand name "GavRan Farm" everywhere + taglines
+- [x] Hero photo shows whole landscape on mobile/tablet; solid cream header
+- [x] Home: "डिजिटल क्रांती — GavRan Farm स्मार्ट अ‍ॅप" section under products (plans launching soon card)
+- [x] Full About page: intro, farm photo carousel, founder placeholder, mission & vision, approach cards
+- [x] Footer legal links + Privacy Policy and Terms pages
+- [x] Customer reviews on homepage (submit → pending, approved shown publicly)
+- [x] Admin dashboard: Manage Reviews (approve/delete) with pending-count badge
+- [x] Total visitors counter in footer and admin dashboard
+- [x] Fix tablet header crowding and footer WhatsApp overflow; verify pages and language switching
 - [ ] Founder photo and name — waiting for the user
 - [ ] Real farm photos for the carousel — waiting for the user
