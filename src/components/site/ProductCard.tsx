@@ -1,13 +1,14 @@
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/lib/content";
 import { ui } from "@/lib/content";
-import { useT } from "@/lib/i18n";
-import { whatsappLink } from "@/lib/site";
+import { useLang, useT } from "@/lib/i18n";
+import { productInquiryMessage, whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function ProductCard({ product }: { product: Product }) {
   const t = useT();
-  const msg = `नमस्कार GavRan Farm, मला "${product.name.mr}" (${product.name.en}) बद्दल अधिक माहिती हवी आहे.`;
+  const { lang } = useLang();
+  const msg = productInquiryMessage(product.name, lang);
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
       <div className="relative aspect-[4/3] overflow-hidden">

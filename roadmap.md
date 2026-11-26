@@ -1,4 +1,5 @@
 # GavRan Farm roadmap
+- [ ] Save and verify product-specific WhatsApp inquiries in Marathi, Hindi, and English
 - [x] Set circular logo for browser, Apple, and mobile home-screen icons
 - [x] Standardize complete address across existing pages and enquiry form; PDF invoices are not present in this app
 - [x] Save verified icon and address updates

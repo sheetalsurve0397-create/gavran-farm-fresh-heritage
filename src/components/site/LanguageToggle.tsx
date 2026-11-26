@@ -1,5 +1,6 @@
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export function LanguageToggle({ className }: { className?: string }) {
   const { lang, setLang } = useLang();
@@ -12,21 +13,23 @@ export function LanguageToggle({ className }: { className?: string }) {
       {(
         [
           ["mr", "मराठी"],
+          ["hi", "हिंदी"],
           ["en", "English"],
         ] as const
       ).map(([code, label]) => (
-        <button
+        <Button
           key={code}
+          variant="ghost"
           type="button"
           onClick={() => setLang(code)}
           aria-pressed={lang === code}
           className={cn(
-            "cursor-pointer rounded-full px-3 py-1 font-semibold transition-colors",
+            "h-auto rounded-full px-2 py-1 font-semibold transition-colors",
             lang === code ? "bg-gold text-gold-foreground" : "text-muted-foreground hover:text-foreground",
           )}
         >
           {label}
-        </button>
+        </Button>
       ))}
     </div>
   );

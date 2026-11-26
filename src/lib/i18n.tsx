@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Lang = "mr" | "en";
+export type Lang = "mr" | "hi" | "en";
 
 const STORAGE_KEY = "gavranfarm-lang";
 
@@ -13,7 +13,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "mr" || saved === "en") setLangState(saved);
+    if (saved === "mr" || saved === "hi" || saved === "en") setLangState(saved);
   }, []);
 
   useEffect(() => {
@@ -33,9 +33,9 @@ export function useLang() {
 }
 
 /** Bilingual text pair. */
-export type T = { mr: string; en: string };
+export type T = { mr: string; en: string; hi?: string };
 
 export function useT() {
   const { lang } = useLang();
-  return (t: T) => t[lang];
+  return (t: T) => t[lang] ?? t.en;
 }
