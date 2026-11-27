@@ -14,6 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
+      farm_records: {
+        Row: {
+          data: Json
+          updated_at: string
+          user_id: string
+          version: number
+        }
+        Insert: {
+          data: Json
+          updated_at?: string
+          user_id: string
+          version?: number
+        }
+        Update: {
+          data?: Json
+          updated_at?: string
+          user_id?: string
+          version?: number
+        }
+        Relationships: []
+      }
       reviews: {
         Row: {
           approved_at: string | null
@@ -94,6 +115,10 @@ export type Database = {
         Returns: boolean
       }
       record_visit: { Args: never; Returns: number }
+      save_farm_records: {
+        Args: { p_data: Json; p_version: number }
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "admin" | "user"

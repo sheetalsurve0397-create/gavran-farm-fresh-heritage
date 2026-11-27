@@ -1,4 +1,8 @@
 # GavRan Farm roadmap
+- [ ] Complete Marathi/Hindi/English menus, forms, buttons and enquiry text
+- [ ] Add editable farm production, feed and vaccination tracking with saved private records
+- [ ] Add customer due ledger and downloadable PDF bills using the shared farm address
+- [ ] Verify farm tracking and bills on mobile and save all changes
 - [x] Reverify all five product inquiry buttons in the selected Marathi, Hindi, and English language and save
 - [x] Save and verify product-specific WhatsApp inquiries in Marathi, Hindi, and English
 - [x] Set circular logo for browser, Apple, and mobile home-screen icons
