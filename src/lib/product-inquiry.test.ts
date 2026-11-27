@@ -3,6 +3,24 @@ import { products } from "./content";
 import { productInquiryMessage, whatsappLink } from "./site";
 
 describe("product WhatsApp inquiries", () => {
+  it("covers each of the five requested products", () => {
+    expect(products.map((product) => product.id)).toEqual([
+      "desi-hens",
+      "desi-eggs",
+      "chicks-1-day",
+      "chicks-15-day",
+      "chicks-1-month",
+    ]);
+  });
+
+  it("preserves multilingual text and URL-sensitive characters without extra parameters", () => {
+    const message = 'नमस्कार / नमस्ते / Hello: अंडी & chicks + eggs? #1\nधन्यवाद!';
+    const url = new URL(whatsappLink(message));
+    expect(url.searchParams.get("text")).toBe(message);
+    expect([...url.searchParams.keys()]).toEqual(["text"]);
+    expect(url.hash).toBe("");
+  });
+
   for (const product of products) {
     for (const lang of ["mr", "hi", "en"] as const) {
       it(`encodes and targets ${product.id} in ${lang}`, () => {
