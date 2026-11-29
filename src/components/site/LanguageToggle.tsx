@@ -13,7 +13,6 @@ export function LanguageToggle({ className }: { className?: string }) {
       {(
         [
           ["mr", "मराठी"],
-          ["hi", "हिंदी"],
           ["en", "English"],
         ] as const
       ).map(([code, label]) => (

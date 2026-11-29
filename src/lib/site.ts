@@ -17,8 +17,6 @@ export function productInquiryMessage(name: T, lang: Lang): string {
   switch (lang) {
     case "mr":
       return `नमस्कार GavRan Farm, मला "${productName}" बद्दल चौकशी करायची आहे. कृपया या उत्पादनाची किंमत, सविस्तर माहिती आणि सध्याची उपलब्धता कळवाल का? धन्यवाद!`;
-    case "hi":
-      return `नमस्ते GavRan Farm, मैं "${productName}" के बारे में पूछताछ करना चाहता/चाहती हूँ। कृपया इस उत्पाद की कीमत, विस्तृत जानकारी और वर्तमान उपलब्धता बताएं। धन्यवाद!`;
     case "en":
       return `Hello GavRan Farm, I would like to enquire about "${productName}". Could you please share its price, details, and current availability? Thank you!`;
   }

@@ -21,7 +21,7 @@ export const ui = {
   farmLogin: { mr: "फार्म लॉगिन", en: "Farm Login" },
   whatsappEnquiry: { mr: "WhatsApp वर चौकशी", en: "Enquire on WhatsApp" },
   comingSoon: { mr: "लवकरच येत आहे", en: "Coming Soon" },
-  moreInfo: { mr: "अधिक माहिती / WhatsApp चौकशी", hi: "अधिक जानकारी / WhatsApp पूछताछ", en: "More Info / WhatsApp Enquiry" },
+  moreInfo: { mr: "अधिक माहिती / WhatsApp चौकशी", en: "More Info / WhatsApp Enquiry" },
   viewProducts: { mr: "उत्पादने पहा", en: "View Products" },
   viewDemo: { mr: "डेमो डॅशबोर्ड पहा", en: "View Demo Dashboard" },
   address: FARM_ADDRESS,
@@ -46,7 +46,7 @@ export const products: Product[] = [
   {
     id: "desi-hens",
     image: hens,
-    name: { mr: "देशी कोंबड्या", hi: "देशी मुर्गियाँ", en: "Desi Chickens" },
+    name: { mr: "देशी कोंबड्या", en: "Desi Chickens" },
     desc: {
       mr: "पूर्ण वाढ झालेल्या अस्सल देशी कोंबड्या व कोंबडे",
       en: "Fully grown authentic desi hens and roosters",
@@ -55,7 +55,7 @@ export const products: Product[] = [
   {
     id: "desi-eggs",
     image: eggs,
-    name: { mr: "शुद्ध देशी अंडी", hi: "शुद्ध देशी अंडे", en: "Pure Desi Eggs" },
+    name: { mr: "शुद्ध देशी अंडी", en: "Pure Desi Eggs" },
     desc: {
       mr: "ताजी व पौष्टिक देशी अंडी - ६ व १२ चा बॉक्स",
       en: "Fresh, nutritious desi eggs - boxes of 6 & 12",
@@ -64,7 +64,7 @@ export const products: Product[] = [
   {
     id: "chicks-1-day",
     image: chicks1,
-    name: { mr: "१ दिवसाची पिल्ले", hi: "१ दिन के चूजे", en: "1-Day-Old Chicks" },
+    name: { mr: "१ दिवसाची पिल्ले", en: "1-Day-Old Chicks" },
     desc: {
       mr: "निरोगी व चांगली पिल्ले - नवीन सुरुवातीसाठी",
       en: "Healthy, quality chicks - for a fresh start",
@@ -73,7 +73,7 @@ export const products: Product[] = [
   {
     id: "chicks-15-day",
     image: chicks15,
-    name: { mr: "१५ दिवसांची पिल्ले", hi: "१५ दिन के चूजे", en: "15-Day-Old Chicks" },
+    name: { mr: "१५ दिवसांची पिल्ले", en: "15-Day-Old Chicks" },
     desc: {
       mr: "उत्तम वाढीसाठी लसीकरण झालेली पिल्ले",
       en: "Vaccinated chicks for better growth",
@@ -82,7 +82,7 @@ export const products: Product[] = [
   {
     id: "chicks-1-month",
     image: chicks30,
-    name: { mr: "१ महिन्याची पिल्ले", hi: "१ महीने के चूजे", en: "1-Month-Old Chicks" },
+    name: { mr: "१ महिन्याची पिल्ले", en: "1-Month-Old Chicks" },
     desc: {
       mr: "शेतासाठी व मुक्त संचारासाठी तयार पिल्ले",
       en: "Chicks ready for the farm and free-range life",
