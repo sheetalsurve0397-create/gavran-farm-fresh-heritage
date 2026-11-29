@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { nav, ui } from "@/lib/content";
 import { useT } from "@/lib/i18n";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
-import logoAsset from "@/assets/gavranfarm-logo.jpg.asset.json";
+const logoAsset = { url: "/gavranfarm-logo.jpg" };
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function SiteFooter() {

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/gavranfarm-logo.jpg.asset.json";
+const logoAsset = { url: "/gavranfarm-logo.jpg" };
 import { useT } from "@/lib/i18n";
 import { ui } from "@/lib/content";
 import { cn } from "@/lib/utils";

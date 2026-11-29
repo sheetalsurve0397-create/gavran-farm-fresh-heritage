@@ -36,3 +36,4 @@ use the editor.
 - Use FARM_ADDRESS from the shared site module for farm contact details, enquiries, and future invoices; one source prevents inconsistent addresses.
 - Keep logo-derived browser and mobile icons in public and link them through root head metadata and a web manifest; mobile launchers require explicit icon sizes.
 - Generate product inquiry messages through the shared site helper using the active language; optional Hindi translations fall back to English for untranslated site text.
+- Serve the site logo from public/gavranfarm-logo.jpg, not the Lovable asset URL; the site is also hosted outside Lovable (gavranfarm.in), where asset paths 404.
