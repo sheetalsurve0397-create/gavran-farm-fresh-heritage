@@ -83,6 +83,42 @@ export type Database = {
         }
         Relationships: []
       }
+      site_visits: {
+        Row: {
+          browser: string | null
+          city: string | null
+          country: string | null
+          created_at: string
+          device: string | null
+          id: string
+          page: string | null
+          referrer: string | null
+          region: string | null
+        }
+        Insert: {
+          browser?: string | null
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          device?: string | null
+          id?: string
+          page?: string | null
+          referrer?: string | null
+          region?: string | null
+        }
+        Update: {
+          browser?: string | null
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          device?: string | null
+          id?: string
+          page?: string | null
+          referrer?: string | null
+          region?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -115,6 +151,18 @@ export type Database = {
         Returns: boolean
       }
       record_visit: { Args: never; Returns: number }
+      record_visit_details: {
+        Args: {
+          p_browser: string
+          p_city: string
+          p_country: string
+          p_device: string
+          p_page: string
+          p_referrer: string
+          p_region: string
+        }
+        Returns: number
+      }
       save_farm_records: {
         Args: { p_data: Json; p_version: number }
         Returns: boolean
