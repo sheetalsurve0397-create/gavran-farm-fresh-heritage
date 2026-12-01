@@ -1,143 +1,24 @@
-import { FARM_ADDRESS } from "@/lib/site";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin } from "lucide-react";
-import heroImg from "@/assets/hero-farm-sunrise.jpg";
-import founderImg from "@/assets/product-desi-hens.jpg";
-import { AppPromo } from "@/components/site/AppPromo";
-import { Features } from "@/components/site/Features";
-import { SectionHeading } from "@/components/site/PageBanner";
-import { ProductCard } from "@/components/site/ProductCard";
-import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
-import { Button } from "@/components/ui/button";
-import { about, hero, products, ui } from "@/lib/content";
-import { Reviews } from "@/components/site/Reviews";
-import { approvedReviewsQuery } from "@/lib/reviews.queries";
-import { useT } from "@/lib/i18n";
-import { whatsappLink } from "@/lib/site";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "GavRan Farm — शुद्ध आणि नैसर्गिक गावरान कुक्कुटपालन" },
-      {
-        name: "description",
-        content:
-          `${FARM_ADDRESS.mr} येथील GavRan Farm: अस्सल देशी कोंबड्या, शुद्ध देशी अंडी आणि निरोगी पिल्ले लवकरच.`,
-      },
-      { property: "og:title", content: "GavRan Farm — Pure & Natural Desi Poultry" },
-      {
-        property: "og:description",
-        content: "Authentic desi chickens, pure eggs and healthy chicks — coming soon from Satara.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(approvedReviewsQuery()),
-  component: Index,
-});
-
-function Index() {
-  const t = useT();
-  return (
-    <>
-      {/* Hero */}
-      <section className="home-hero relative isolate overflow-hidden bg-forest text-forest-foreground">
-        <img
-          src={heroImg}
-          alt="Desi chickens roaming free at sunrise with a basket of eggs"
-          className="home-hero-photo absolute inset-0 -z-10 h-full w-full object-cover object-center"
-        />
-        <div className="home-hero-overlay absolute inset-0 -z-10 bg-sunrise-overlay" />
-        <div className="home-hero-copy mx-auto flex min-h-[70vh] max-w-7xl items-center px-4 py-16 lg:px-6">
-          <div className="max-w-2xl">
-            <span className="animate-rise inline-flex items-center gap-2 rounded-full bg-gold px-4 py-1.5 text-sm font-bold text-gold-foreground shadow-soft">
-              {t(ui.tagline)}
-            </span>
-            <h1 className="animate-rise mt-5 text-4xl leading-tight text-cream drop-shadow md:text-6xl">
-              <span className="block text-gold">GavRan Farm</span><span className="mt-2 block text-3xl md:text-4xl">{t(hero.title)}</span>
-            </h1>
-            <p className="animate-rise mt-4 font-display text-2xl text-gold md:text-3xl">
-              {t(hero.subtitle)}
-            </p>
-            <p className="animate-rise mt-5 max-w-xl text-lg leading-relaxed text-cream/90">
-              {t(hero.body)}
-            </p>
-            <div className="animate-rise mt-8 flex flex-wrap gap-3">
-              <Button asChild variant="gold" size="xl">
-                <Link to="/products">
-                  {t(ui.viewProducts)} <ArrowRight />
-                </Link>
-              </Button>
-              <Button asChild variant="whatsapp" size="xl">
-                <a href={whatsappLink("नमस्कार GavRan Farm, मला चौकशी करायची आहे.")} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon className="size-5" /> {t(ui.whatsappEnquiry)}
-                </a>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="bg-grain py-20">
-        <div className="mx-auto max-w-7xl px-4 lg:px-6">
-          <SectionHeading
-            eyebrow={t({ mr: "का GavRan Farm?", en: "Why GavRan Farm?" })}
-            title={t({ mr: "आमची वैशिष्ट्ये", en: "Our Features" })}
-          />
-          <Features />
-        </div>
-      </section>
-
-      {/* Products */}
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-4 lg:px-6">
-          <SectionHeading
-            eyebrow={t(ui.comingSoon)}
-            title={t({ mr: "आमची उत्पादने", en: "Our Products" })}
-            desc={t({
-              mr: "अस्सल देशी कोंबड्या, अंडी आणि पिल्ले — लवकरच उपलब्ध.",
-              en: "Authentic desi chickens, eggs and chicks — available soon.",
-            })}
-          />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <AppPromo />
-
-      {/* About teaser */}
-      <section className="bg-secondary/60 py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 md:grid-cols-2 lg:px-6">
-          <div className="relative">
-            <img
-              src={founderImg}
-              alt="GavRan Farm desi chickens"
-              loading="lazy"
-              className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-lift"
-            />
-            <div className="absolute -bottom-5 left-6 flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-semibold text-soil shadow-soft">
-              <MapPin className="size-4 text-primary" /> {t(ui.address)}
-            </div>
-          </div>
-          <div>
-            <h2 className="text-3xl text-soil md:text-4xl">{t(about.title)}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-foreground/85">{t(about.intro)}</p>
-            <Button asChild variant="farm" size="xl" className="mt-7">
-              <Link to="/about">
-                {t({ mr: "आमच्याबद्दल अधिक", en: "More About Us" })} <ArrowRight />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-grain py-16"><div className="mx-auto max-w-7xl px-4 lg:px-6"><Reviews /></div></section>
-    </>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowUpRight, ArrowRight, Sprout, BookOpen, FlaskConical, ShieldCheck } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { LivePreview, SectionTitle, FeatureGrid, Journey, Founder, FaqList, Plans, DemoCta } from '@/components/agri/Sections';
+import { ProductCard } from '@/components/site/ProductCard';
+import { Reviews } from '@/components/site/Reviews';
+import { approvedReviewsQuery } from '@/lib/reviews.queries';
+import { products } from '@/lib/content';
+import { text, pageHead } from '@/lib/agri-content';
+import { useT } from '@/lib/i18n';
+export const Route=createFileRoute('/')({head:()=>pageHead('GavRan Farm — Poultry Research & Smart Farm App','A transparent poultry research journey from Satara, with a Marathi farm management app, free interactive demo and complete poultry guide.'),loader:({context})=>context.queryClient.ensureQueryData(approvedReviewsQuery()),component:Home});
+function Home(){const t=useT();return <>
+<section className="agri-hero agri-wrap grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20"><div><p className="inline-flex items-center gap-2 rounded border border-border bg-secondary/60 px-3 py-1.5 text-sm font-semibold text-primary"><Sprout className="size-4"/>{t(text('अभ्यास • तंत्रज्ञान • अस्सल गावरान','अध्ययन • तकनीक • असली देशी','RESEARCH • TECHNOLOGY • AUTHENTIC DESI'))}</p><p className="mt-6 font-bold text-gold">GavRan Farm</p><h1 className="mt-2 text-primary">{t(text('गावरान कुक्कुटपालनाचा आधुनिक आणि पारदर्शक प्रवास.','देशी कुक्कुटपालन की आधुनिक और पारदर्शी यात्रा।','An honest, modern journey in desi poultry.'))}</h1><p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{t(text('प्रत्यक्ष जमिनीवरील कुक्कुटपालन अभ्यास आणि सोपे मराठी फार्म मॅनेजमेंट अ‍ॅप. रोजच्या नोंदींपासून योग्य निर्णयापर्यंत — मातीशी जोडलेले तंत्रज्ञान.','ज़मीनी पोल्ट्री अध्ययन और सरल फार्म मैनेजमेंट ऐप। रोज के रिकॉर्ड से सही निर्णय तक — मिट्टी से जुड़ी तकनीक।','Ground-level poultry research meets a simple Marathi farm management app. From daily records to informed decisions — technology rooted in the soil.'))}</p><div className="mt-7 flex flex-wrap gap-3"><Button asChild size="xl"><Link to="/demo">{t(text('मोफत डेमो अनुभवा','मुफ़्त डेमो आज़माएं','Experience the free demo'))}<ArrowUpRight/></Link></Button><Button asChild size="xl" variant="outline"><Link to="/guide"><BookOpen/>{t(text('मार्गदर्शिका वाचा','मार्गदर्शिका पढ़ें','Read the guide'))}</Link></Button></div><div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-muted-foreground"><span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-primary"/>{t(text('पारदर्शक नोंदी','पारदर्शी रिकॉर्ड','Transparent records'))}</span><span className="flex items-center gap-1.5"><FlaskConical className="size-4 text-primary"/>{t(text('अभ्यासातून विकास','अध्ययन से विकास','Built through research'))}</span></div></div><LivePreview/></section>
+<div className="border-y border-border bg-secondary/50"><div className="agri-wrap grid gap-6 py-6 sm:grid-cols-3">{[[text('०१ · मातीशी नातं','01 · मिट्टी से रिश्ता','01 · ROOTED IN SOIL'),text('साताऱ्यातून सुरू झालेला प्रामाणिक अभ्यास','सातारा से शुरू हुआ सच्चा अध्ययन','An honest research journey from Satara')],[text('०२ · रोजच्या नोंदी','02 · दैनिक रिकॉर्ड','02 · DAILY RECORDS'),text('लहान नोंदी. अधिक स्पष्ट निर्णय.','छोटे रिकॉर्ड। स्पष्ट निर्णय।','Small records. Clearer decisions.')],[text('०३ · शेतकऱ्यांसोबत','03 · किसानों के साथ','03 · WITH FARMERS'),text('समजण्यास सोपे. वापरण्यास सहज.','समझना आसान। इस्तेमाल सहज।','Simple to understand. Easy to use.')]].map(([a,b])=><div key={a?.en}><p className="text-xs font-bold text-gold">{a&&t(a)}</p><p className="mt-2 text-sm text-primary">{b&&t(b)}</p></div>)}</div></div>
+<section className="agri-section"><div className="agri-wrap"><SectionTitle kicker={t(text('GavRan Farm स्मार्ट अ‍ॅप','GavRan Farm स्मार्ट ऐप','GavRan Farm Smart App'))} title={t(text('फार्म चालवा. आत्मविश्वासाने.','फार्म चलाएं। आत्मविश्वास से।','Run your farm. With confidence.'))} description={t(text('एकाच ठिकाणी सहा महत्त्वाच्या नोंदी — रोजच्या कामासाठी स्पष्ट रचना.','छह महत्वपूर्ण रिकॉर्ड एक जगह — रोज के काम के लिए स्पष्ट व्यवस्था।','Six essential records, one clear structure for everyday farm work.'))}/><FeatureGrid/></div></section>
+<section className="border-y border-border bg-secondary/40 py-12"><div className="agri-wrap"><DemoCta/></div></section>
+<section className="agri-section"><div className="agri-wrap"><SectionTitle kicker={t(text('ज्ञानातून चांगली सुरुवात','ज्ञान से अच्छी शुरुआत','A BETTER START THROUGH KNOWLEDGE'))} title={t(text('संपूर्ण पोल्ट्री व अ‍ॅप मार्गदर्शिका','संपूर्ण पोल्ट्री और ऐप मार्गदर्शिका','The complete poultry & app guide'))} description={t(text('सुरुवातीपासून हिशोबापर्यंत १३ सोपी प्रकरणे. विज्ञान, काळजी आणि नोंदींची सांगड.','शुरुआत से हिसाब तक 13 सरल अध्याय। विज्ञान, देखभाल और रिकॉर्ड साथ में।','13 practical chapters, from getting started to accounts. Science, care and good records together.'))}/><div className="grid gap-4 md:grid-cols-3">{[text('सुरुवात आणि पिल्लांची काळजी','शुरुआत और चूज़ों की देखभाल','Getting started & chick care'),text('खाद्य, लसीकरण आणि बॅच','फ़ीड, टीकाकरण और बैच','Feed, vaccination & batches'),text('हिशोब आणि अ‍ॅपचा वापर','हिसाब और ऐप का इस्तेमाल','Accounts & using the app')].map((item,i)=><Link to="/guide" key={item.en} className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card p-5 text-primary"><span><span className="block text-xs text-gold">{i===0?'01–04':i===1?'05–08':'09–13'}</span><span className="mt-2 block font-semibold">{t(item)}</span></span><ArrowRight className="size-5 shrink-0"/></Link>)}</div><Button asChild variant="link" className="mt-5 px-0"><Link to="/guide">{t(text('सर्व १३ प्रकरणे वाचा','सभी 13 अध्याय पढ़ें','Read all 13 chapters'))}<ArrowRight/></Link></Button></div></section>
+<section className="agri-section border-y border-border bg-secondary/30"><div className="agri-wrap"><Journey/></div></section>
+<section className="agri-section"><div className="agri-wrap"><SectionTitle kicker={t(text('एकत्र वाढूया','साथ बढ़ें','GROW WITH US'))} title={t(text('अर्ली अ‍ॅक्सेस प्लॅन्स','अर्ली एक्सेस प्लान','Early access plans'))} description={t(text('शेतकऱ्यांसाठी मोफत चाचणी आणि परवडणारे प्लॅन्स.','किसानों के लिए मुफ़्त ट्रायल और किफ़ायती प्लान।','A free trial and affordable plans for farmers.'))}/><Plans/></div></section>
+<section className="agri-section border-y border-border bg-secondary/30"><div className="agri-wrap"><SectionTitle kicker={t(text('अभ्यासातून प्रत्यक्ष फार्मकडे','अध्ययन से वास्तविक फार्म तक','FROM RESEARCH TO THE FARM'))} title={t(text('आगामी प्रकल्प — प्रत्यक्ष फार्म उत्पादने','आगामी परियोजना — फार्म उत्पाद','Upcoming projects — real farm products'))} description={t(text('देशी कोंबड्या, शुद्ध अंडी आणि निरोगी पिल्ले. सर्व उत्पादने लवकरच येत आहेत.','देशी मुर्गियाँ, शुद्ध अंडे और स्वस्थ चूज़े। सभी उत्पाद जल्द आएंगे।','Desi chickens, pure eggs and healthy chicks. All products are coming soon.'))}/><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{products.map(p=><ProductCard key={p.id} product={p}/>)}</div></div></section>
+<section className="agri-section"><div className="agri-wrap"><Founder/></div></section>
+<section className="agri-section border-t border-border bg-secondary/30"><div className="agri-wrap max-w-4xl"><SectionTitle title={t(text('तुमचे प्रश्न. स्पष्ट उत्तरे.','आपके सवाल। स्पष्ट जवाब।','Your questions. Clear answers.'))}/><FaqList/></div></section>
+<section className="agri-section"><div className="agri-wrap"><Reviews/></div></section>
+</>}

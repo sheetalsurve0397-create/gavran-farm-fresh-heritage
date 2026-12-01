@@ -1,24 +1,11 @@
-# GavRan Farm roadmap
-- [ ] Complete Marathi/Hindi/English menus, forms, buttons and enquiry text
-- [ ] Add editable farm production, feed and vaccination tracking with saved private records
-- [ ] Add customer due ledger and downloadable PDF bills using the shared farm address
-- [ ] Verify farm tracking and bills on mobile and save all changes
-- [x] Reverify all five product inquiry buttons in the selected Marathi, Hindi, and English language and save
-- [x] Save and verify product-specific WhatsApp inquiries in Marathi, Hindi, and English
-- [x] Set circular logo for browser, Apple, and mobile home-screen icons
-- [x] Standardize complete address across existing pages and enquiry form; PDF invoices are not present in this app
-- [x] Save verified icon and address updates; remove leftover default favicon
-- [ ] Publish verified icon and address updates — publishing request was declined again
-- [x] Bilingual (मराठी/English) site: Home, About, Products, App Demo, Contact
-- [x] Use the uploaded logo in header, footer and browser icon
-- [x] Brand name "GavRan Farm" everywhere + taglines
-- [x] Hero photo shows whole landscape on mobile/tablet; solid cream header
-- [x] Home: "डिजिटल क्रांती — GavRan Farm स्मार्ट अ‍ॅप" section under products (plans launching soon card)
-- [x] Full About page: intro, farm photo carousel, founder placeholder, mission & vision, approach cards
-- [x] Footer legal links + Privacy Policy and Terms pages
-- [x] Customer reviews on homepage (submit → pending, approved shown publicly)
-- [x] Admin dashboard: Manage Reviews (approve/delete) with pending-count badge
-- [x] Total visitors counter in footer and admin dashboard
-- [x] Fix tablet header crowding and footer WhatsApp overflow; verify pages and language switching
-- [ ] Founder photo and name — waiting for the user
-- [ ] Real farm photos for the carousel — waiting for the user
+# GavRan Farm redesign roadmap
+- [ ] Original AgriTech identity, clean header, interactive sample preview
+- [ ] Six-step public guided demo and thirteen-chapter poultry guide
+- [ ] Research journey, numbered features, early access, products, founder and FAQ
+- [ ] Restore three-language selection and product inquiries; remove public visitor counter
+- [ ] Verify mobile/desktop interactions and save changes
+- [ ] Official social profile links — awaiting user URLs
+- [ ] Founder photograph — awaiting user photo
+
+## Earlier work outside this redesign
+- [ ] Saved farm tracking, customer PDF bills, and visitor-detail dashboard — deferred from earlier requests; not included in this presentation redesign

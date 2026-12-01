@@ -275,3 +275,29 @@
   html { scroll-behavior: auto; }
   .animate-rise { animation: none; }
 }
+
+/* Research-led AgriTech theme */
+:root {
+  --radius: 0.5rem;
+  --background: #FDFBF7; --cream: #FDFBF7; --card: #FFFFFF; --popover: #FFFFFF;
+  --foreground: #263D32; --card-foreground: var(--foreground); --popover-foreground: var(--foreground);
+  --primary: #1B4332; --forest: #1B4332; --forest-deep: #123124; --primary-foreground: #FDFBF7; --forest-foreground: #FDFBF7;
+  --gold: #D97706; --gold-foreground: #FFFFFF; --soil: #334637;
+  --secondary: #EAF0E8; --secondary-foreground: #1B4332; --muted: #F1F2EA; --muted-foreground: #637066;
+  --accent: #F6E6CF; --accent-foreground: #744109; --border: #DCE2D8; --input: var(--border); --ring: var(--primary);
+  --gradient-gold: linear-gradient(var(--gold),var(--gold));
+  --shadow-soft: 0 4px 18px color-mix(in srgb, var(--primary) 5%, transparent);
+  --shadow-lift: 0 12px 36px color-mix(in srgb, var(--primary) 9%, transparent);
+}
+.agri-wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+.agri-section { padding-block: 76px; }
+.agri-kicker { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: 0; }
+.agri-title { font-size: 36px; line-height: 1.3; color: var(--primary); }
+.agri-header { height: 84px; }
+.agri-chart { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 13px; height: 142px; align-items: end; }
+.agri-bar { height: 120px; display: flex; flex-direction: column; justify-content: end; align-items: center; gap: 4px; }
+.agri-bar progress { appearance: none; width: 30px; height: 100px; transform: rotate(-90deg); display: none; }
+.agri-bars-column { width: 100%; border-radius: 4px 4px 0 0; background: var(--primary); transition: height .3s; }
+.agri-hero h1 { font-size: 48px; line-height: 1.3; }
+@media(min-width:1450px) { .agri-header-inner { max-width: 1540px; } }
+@media(max-width:767px) { .agri-wrap { width: calc(100% - 32px); } .agri-section { padding-block: 48px; } .agri-title { font-size: 29px; } .agri-hero h1 { font-size: 34px; } .agri-header { height: 78px; } }
