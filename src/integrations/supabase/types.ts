@@ -16,19 +16,20 @@ export type Database = {
     Tables: {
       farm_records: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           updated_at: string
           user_id: string
           version: number
         }
+        ComputedFields: never
         Insert: {
-          data: Json
+          data: NonNullable<Json>
           updated_at?: string
           user_id: string
           version?: number
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           updated_at?: string
           user_id?: string
           version?: number
@@ -46,6 +47,7 @@ export type Database = {
           rating: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           comment: string
@@ -73,6 +75,7 @@ export type Database = {
           id: number
           total_visits: number
         }
+        ComputedFields: never
         Insert: {
           id: number
           total_visits?: number
@@ -95,6 +98,7 @@ export type Database = {
           referrer: string | null
           region: string | null
         }
+        ComputedFields: never
         Insert: {
           browser?: string | null
           city?: string | null
@@ -125,6 +129,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -142,7 +147,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_visit_count: { Args: never; Returns: number }
+      get_visit_count: { Args: Record<PropertyKey, never>; Returns: number }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -150,7 +155,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      record_visit: { Args: never; Returns: number }
+      record_visit: { Args: Record<PropertyKey, never>; Returns: number }
       record_visit_details: {
         Args: {
           p_browser: string

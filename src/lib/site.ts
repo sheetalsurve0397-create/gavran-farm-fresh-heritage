@@ -1,12 +1,19 @@
 import type { Lang, T } from "./i18n";
 
-export const WHATSAPP_NUMBER = "919922566472";
-export const WHATSAPP_DISPLAY = "+91 9922566472";
+export const WHATSAPP_NUMBER = "919185266472";
+export const WHATSAPP_DISPLAY = "+91 9185266472";
 export const FARM_ADDRESS = {
   mr: "मु. पो. वाडीकोतावडे, ता. पाटण, जिल्हा सातारा",
   hi: "ग्राम व डाक वाडीकोतावडे, तहसील पाटण, जिला सातारा",
   en: "At & Post Wadikotawade, Tal. Patan, District Satara",
 };
+
+export const SUPPORT_EMAIL = 'support@gavranfarm.in';
+export const INSTAGRAM_URL = 'https://instagram.com';
+// The official page URL has not been supplied; search by the supplied page name.
+export const FACEBOOK_URL = 'https://www.facebook.com/search/pages/?q=GavRan%20Farm';
+export const EBOOK_PAYMENT_URL = 'https://rzp.io';
+export const FARM_OFFER = { launchDate: '2027-01-01', monthly: 99, yearly: 799, trialDays: 15, ebook: 75, ebookOriginal: 149 } as const;
 
 export function whatsappLink(message?: string): string {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;

@@ -1,3 +1,4 @@
+import { ContactLinks } from "@/components/agri/ContactLinks";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LogIn, MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -17,12 +18,12 @@ export const Route = createFileRoute("/contact")({
       { title: "संपर्क | Contact GavRan Farm" },
       {
         name: "description",
-        content: `GavRan Farm शी संपर्क साधा: ${FARM_ADDRESS.mr}. WhatsApp: +91 9922566472.`,
+        content: `GavRan Farm शी संपर्क साधा: ${FARM_ADDRESS.mr}. WhatsApp: +91 9185266472.`,
       },
       { property: "og:title", content: "Contact GavRan Farm" },
       {
         property: "og:description",
-        content: `${FARM_ADDRESS.en}. WhatsApp +91 9922566472.`,
+        content: `${FARM_ADDRESS.en}. WhatsApp +91 9185266472.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -77,6 +78,7 @@ function ContactPage() {
                   <WhatsAppIcon className="size-5" /> {t(ui.whatsappEnquiry)}
                 </a>
               </Button>
+              <ContactLinks/>
             </div>
             <div className="rounded-3xl bg-soil-gradient p-6 text-soil-foreground shadow-soft">
               <h3 className="text-xl text-gold">{t({ mr: "शेतकरी आहात?", en: "Are you a farmer?" })}</h3>

@@ -1,4 +1,4 @@
-import { FARM_ADDRESS } from "./site";
+import { FARM_ADDRESS, FARM_OFFER } from "./site";
 import type { T } from "./i18n";
 import hens from "@/assets/product-desi-hens.jpg";
 import eggs from "@/assets/product-desi-eggs.jpg";
@@ -190,11 +190,12 @@ export const smartApp = {
     { icon: "vaccine", title: { mr: "लसीकरण आठवण", en: "Vaccination Reminders" }, desc: { mr: "वेळेवर लसीकरणाची सूचना.", en: "Timely reminders for every vaccine." } },
     { icon: "report", title: { mr: "नफा-तोटा रिपोर्ट", en: "Profit & Loss Report" }, desc: { mr: "महिन्याचा स्पष्ट हिशोब.", en: "A clear monthly picture." } },
   ] as { icon: "batch" | "ledger" | "vaccine" | "report"; title: T; desc: T }[],
-  plansTitle: { mr: "सबस्क्रिप्शन प्लॅन लवकरच जाहीर होतील", en: "Subscription plans launching soon" },
-  plansBadge: { mr: "Plans Launching Soon", en: "Plans Launching Soon" },
+  plansTitle: { mr: "ग्रँड लाँच — १ जानेवारी २०२७", hi: "ग्रैंड लॉन्च — 1 जनवरी 2027", en: "Grand launch — 1 January 2027" },
+  plansBadge: { mr: "१५ दिवस मोफत चाचणी", hi: "15 दिन मुफ़्त ट्रायल", en: "15-day free trial" },
   plansBody: {
-    mr: "शेतकऱ्यांना परवडतील असे सोपे प्लॅन आम्ही तयार करत आहोत.",
-    en: "We are preparing simple, affordable plans for farmers.",
+    mr: `₹${FARM_OFFER.monthly}/महिना किंवा ₹${FARM_OFFER.yearly}/वर्ष — स्पष्ट, परवडणारे प्लॅन्स.`,
+    hi: `₹${FARM_OFFER.monthly}/महीना या ₹${FARM_OFFER.yearly}/वर्ष।`,
+    en: `₹${FARM_OFFER.monthly}/month or ₹${FARM_OFFER.yearly}/year — transparent, affordable plans.`,
   },
   whatsapp: { mr: "अधिक माहितीसाठी WhatsApp करा", en: "WhatsApp for more info" },
   demo: { mr: "अ‍ॅप डेमो पहा", en: "View App Demo" },

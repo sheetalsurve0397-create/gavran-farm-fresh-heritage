@@ -144,6 +144,11 @@ function RootComponent() {
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
+        const privateQuery = (query: { queryKey: readonly unknown[] }) => ["farm-records", "is-admin", "admin-reviews"].includes(String(query.queryKey[0]));
+        void queryClient.cancelQueries({ predicate: privateQuery });
+        queryClient.removeQueries({ predicate: privateQuery });
+      }
       void router.invalidate();
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
       if (event === "SIGNED_IN" && router.state.location.pathname === "/auth") void router.navigate({ to: "/dashboard", replace: true });

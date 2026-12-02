@@ -27,9 +27,9 @@ describe("product WhatsApp inquiries", () => {
         const message = productInquiryMessage(product.name, lang);
         const link = whatsappLink(message);
         const url = new URL(link);
-        expect(url.origin + url.pathname).toBe("https://wa.me/919922566472");
+        expect(url.origin + url.pathname).toBe("https://wa.me/919185266472");
         expect(url.searchParams.get("text")).toBe(message);
-        expect(link).toBe(`https://wa.me/919922566472?text=${encodeURIComponent(message)}`);
+        expect(link).toBe(`https://wa.me/919185266472?text=${encodeURIComponent(message)}`);
         expect(message).toContain(product.name[lang]);
         for (const other of ["mr", "en"] as const) {
           if (other !== lang) expect(message).not.toBe(productInquiryMessage(product.name, other));

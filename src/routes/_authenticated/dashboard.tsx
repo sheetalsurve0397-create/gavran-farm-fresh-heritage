@@ -7,6 +7,8 @@ import { Stars } from "@/components/site/StarRating";
 import { useVisitorCount } from "@/hooks/use-visitor-count";
 import { supabase } from "@/integrations/supabase/client";
 import { useT } from "@/lib/i18n";
+import { FarmWorkspace } from "@/components/agri/FarmWorkspace";
+import { farmQuery } from "@/lib/farm.queries";
 import { countPending } from "@/lib/reviews";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -21,6 +23,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
       { name: "robots", content: "noindex" },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(farmQuery()),
   component: Dashboard,
 });
 
@@ -94,19 +97,17 @@ function Dashboard() {
           </Button>
         </div>
 
-        <div className="rounded-lg bg-card p-6 shadow-soft">
+        <FarmWorkspace/>
+
+        {admin.data === true && <div className="rounded-lg bg-card p-6 shadow-soft">
           <Eye className="size-7 text-primary" />
           <p className="mt-2 text-muted-foreground">{t({ mr: "एकूण भेटी", en: "Total Visitors" })}</p>
           <p className="font-display text-4xl text-primary">{visitors ?? "—"}</p>
-        </div>
+        </div>}
 
         {(admin.isPending || (admin.data === true && reviews.isPending)) && <p role="status">{t({ mr: "माहिती आणत आहे...", en: "Loading..." })}</p>}
         {(admin.isError || reviews.isError || actionError) && <p role="alert" className="text-destructive">{actionError ?? t({ mr: "माहिती आणता आली नाही. पुन्हा प्रयत्न करा.", en: "Could not load the information. Please try again." })}</p>}
-        {admin.data === false && (
-          <p className="rounded-lg bg-card p-6 shadow-soft">
-            {t({ mr: "हे खाते अ‍ॅडमिन नाही.", en: "This account is not an admin." })}
-          </p>
-        )}
+
 
         {admin.data === true && (
           <div className="rounded-lg bg-card p-6 shadow-soft">

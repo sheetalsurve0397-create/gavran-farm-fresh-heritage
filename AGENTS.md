@@ -37,3 +37,7 @@ use the editor.
 - Keep logo-derived browser and mobile icons in public and link them through root head metadata and a web manifest; mobile launchers require explicit icon sizes.
 - Generate product inquiry messages through the shared site helper using the active language; optional Hindi translations fall back to English for untranslated site text.
 - Serve the site logo from public/gavranfarm-logo.jpg, not the Lovable asset URL; the site is also hosted outside Lovable (gavranfarm.in), where asset paths 404.
+
+- Persist authenticated farmer modules in the versioned farm_records document, with owner-only RLS and atomic save_farm_records; this preserves existing data and prevents cross-farmer access or silent overwrites.
+- Load private records through authenticated server functions and a dashboard route query; public demo figures never enter permanent farm records.
+- Centralize contact destinations and commercial offer values in the shared site module so contact pages, product enquiries, and pricing stay consistent.

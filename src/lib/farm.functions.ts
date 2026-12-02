@@ -4,8 +4,6 @@ import { farmSchema, emptyFarm } from './farm';
 import { z } from 'zod';
 
 export const getFarm = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
- const { data: admin, error: roleError } = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
- if (roleError || !admin) throw new Error('Forbidden');
  const { data, error } = await context.supabase.from('farm_records').select('data, version').eq('user_id', context.userId).maybeSingle();
  if (error) throw new Error('Could not load farm records');
  return data ? { data: farmSchema.parse(data.data), version: data.version } : { data: emptyFarm(), version: 0 };
