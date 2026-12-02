@@ -1,0 +1,6 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { SectionTitle } from '@/components/agri/Sections';
+import { chapters, text, pageHead } from '@/lib/agri-content';
+import { useT } from '@/lib/i18n';
+export const Route = createFileRoute('/guide')({ head: () => pageHead('Poultry & App Guide', 'A 13-chapter Marathi guide to desi poultry farming and using the GavRan Farm app.'), component: Guide });
+function Guide() { const t = useT(); return <section className="agri-section"><div className="agri-wrap max-w-4xl"><SectionTitle kicker={t(text('मार्गदर्शिका','मार्गदर्शिका','USER GUIDE'))} title={t(text('संपूर्ण पोल्ट्री व अ‍ॅप मार्गदर्शिका','संपूर्ण पोल्ट्री और ऐप मार्गदर्शिका','The complete poultry & app guide'))}/><div className="space-y-5">{chapters.map((c, i) => <article key={c.title.en} id={`chapter-${i + 1}`} className="rounded-lg border border-border bg-card p-6"><p className="text-xs font-bold text-gold">{String(i + 1).padStart(2, '0')}</p><h2 className="mt-1 text-2xl text-primary">{t(c.title)}</h2><p className="mt-3 text-muted-foreground">{t(c.intro)}</p><ul className="mt-4 list-disc space-y-1 pl-5">{c.points.map(p => <li key={p.en}>{t(p)}</li>)}</ul><p className="mt-4 rounded bg-secondary/60 p-3 text-sm font-semibold text-primary">{t(c.task)}</p></article>)}</div></div></section>; }
