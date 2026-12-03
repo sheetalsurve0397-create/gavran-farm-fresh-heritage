@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useT } from "@/lib/i18n";
+import { EntryShell } from "@/components/agri/EntryShell";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -65,13 +66,11 @@ function AuthPage() {
   };
 
   return (
-    <section className="bg-grain py-16">
-      <div className="mx-auto max-w-md rounded-[2rem] bg-card p-8 shadow-lift">
-        <h1 className="text-3xl text-primary">{t({ mr: "फार्म लॉगिन", en: "Farm Login" })}</h1>
-        <Button type="button" variant="outline" size="xl" className="mt-6 w-full" onClick={google}>
+    <EntryShell title={t({ mr: "फार्म लॉगिन", en: "Farm Login" })}>
+        <Button type="button" variant="farm" size="xl" className="mt-6 w-full" onClick={google}>
           {t({ mr: "Google ने पुढे जा", en: "Continue with Google" })}
         </Button>
-        <form onSubmit={onSubmit} className="mt-6 space-y-4">
+        <form onSubmit={onSubmit} className="mt-6 space-y-4 text-left">
           <div className="space-y-1.5">
             <Label htmlFor="em">Email</Label>
             <Input id="em" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -90,7 +89,6 @@ function AuthPage() {
             ? t({ mr: "नवीन खाते तयार करा", en: "Create a new account" })
             : t({ mr: "आधीच खाते आहे? लॉगिन करा", en: "Already have an account? Log in" })}
         </Button>
-      </div>
-    </section>
+    </EntryShell>
   );
 }

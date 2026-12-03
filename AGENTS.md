@@ -41,3 +41,5 @@ use the editor.
 - Persist authenticated farmer modules in the versioned farm_records document, with owner-only RLS and atomic save_farm_records; this preserves existing data and prevents cross-farmer access or silent overwrites.
 - Load private records through authenticated server functions and a dashboard route query; public demo figures never enter permanent farm records.
 - Centralize contact destinations and commercial offer values in the shared site module so contact pages, product enquiries, and pricing stay consistent.
+
+- Share the login/demo entry frame through EntryShell and render the homepage dashboard/e-book presentation through HeroShowcase; these isolate presentation from authentication and farm-record logic.

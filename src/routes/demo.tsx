@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { ui } from "@/lib/content";
 import { useT, type T } from "@/lib/i18n";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { EntryShell } from "@/components/agri/EntryShell";
 
 export const Route = createFileRoute("/demo")({
   head: () => ({
@@ -50,6 +53,7 @@ const batches: { id: string; type: T; birds: number; age: T; status: T; tone: "o
 
 function DemoPage() {
   const t = useT();
+  const [started, setStarted] = useState(false);
   const total = days.reduce((s, d) => s + d.eggs, 0);
   const stats = [
     { icon: Egg, label: { mr: "आजची अंडी", en: "Today's Eggs" }, value: "142" },
@@ -57,6 +61,11 @@ function DemoPage() {
     { icon: Users, label: { mr: "एकूण पक्षी", en: "Total Birds" }, value: String(batches.reduce((s, b) => s + b.birds, 0)) },
     { icon: Package, label: { mr: "खाद्य साठा", en: "Feed Stock" }, value: `${feeds.reduce((s, f) => s + f.kg, 0)} kg` },
   ];
+
+  if (!started) return <EntryShell title={t({mr:"मोफत इंटरॲक्टिव्ह डेमो",hi:"मुफ़्त इंटरैक्टिव डेमो",en:"Free interactive demo"})}>
+    <Button size="xl" variant="farm" className="mt-6 w-full" onClick={()=>setStarted(true)}>{t({mr:"मोफत डेमो सुरू करा",hi:"मुफ़्त डेमो शुरू करें",en:"Start the free demo"})}<ArrowUpRight/></Button>
+    <Button asChild variant="link" className="mt-3"><Link to="/auth">{t(ui.farmLogin)}</Link></Button>
+  </EntryShell>;
 
   return (
     <section className="bg-grain py-12 md:py-16">
