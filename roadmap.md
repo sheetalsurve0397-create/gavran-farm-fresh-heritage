@@ -6,4 +6,4 @@
 - [ ] Test persistence, privacy and mobile/desktop pages; save changes
 - [ ] Exact Facebook page URL — supplied answer is Instagram, using a Facebook page search for now
 
-- Payment and Instagram destinations confirmed by user: https://rzp.io and https://instagram.com
+- Payment and Instagram destinations confirmed by user: https://rzp.io/rzp/gavranfarm-ebook and https://instagram.com
