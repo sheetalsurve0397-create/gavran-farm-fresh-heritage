@@ -1,16 +1,14 @@
-# Current requested update
-- [ ] Update all phone references, support email and social links
-- [ ] Expand guide to 15 chapters and add launch e-book offer
-- [ ] Announce January 2027 launch, monthly/yearly plans and 15-day trial
-- [ ] Connect all farmer modules and early access registration to private permanent records
-- [ ] Test persistence, privacy and mobile/desktop pages; save changes
+# Current homepage upgrade
+- [x] Add the newly uploaded visual to Chapter 1 of the poultry guide
+- [x] Add the uploaded incubator visual to Chapter 2 of the poultry guide
+- [x] Create original desi poultry hero and feed-management photography
+- [x] Build split farm hero, two calls to action and five-item trust strip
+- [x] Build clickable dashboard with seven sections, six KPIs, trend chart and daily profit
+- [x] Add four illustrated service cards linked to the demo
+- [ ] Verify mobile/desktop layout, interactions, links, build and save
+
+# Earlier updates awaiting complete verification
+- [ ] Confirm phone, support email, social links, 15-chapter offer and launch pricing throughout
+- [ ] Confirm all farmer modules and early-access registration persist privately
+- [ ] Confirm premium login/demo and pricing/founder layouts on mobile and desktop
 - [ ] Exact Facebook page URL — supplied answer is Instagram, using a Facebook page search for now
-
-- Payment and Instagram destinations confirmed by user: https://rzp.io/rzp/gavranfarm-ebook and https://instagram.com
-
-# Premium website redesign
-- [ ] Apply pine, cream, white, and gold design tokens and CTA styling
-- [ ] Redesign hero with dashboard browser frame and overlapping ₹75 e-book
-- [ ] Upgrade feature grid, pricing layout, and founder section
-- [ ] Restyle login and demo entry without changing existing functionality
-- [ ] Verify mobile/desktop pages and links, run relevant tests, and save
