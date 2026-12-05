@@ -189,14 +189,7 @@ const values = period === 'current'
         </div>
       </div>
 
-      <div className="relative z-10 mt-7 text-center">
-        <Button asChild variant="farm" size="lg">
-          <a href={SMART_TRACKER_URL}>
-            {t(text('संपूर्ण मोफत डेमो उघडा', 'पूरा मुफ़्त डेमो खोलें', 'Open the full free demo'))}
-            <ArrowRight />
-          </a>
-        </Button>
-      </div>
+      
     </div>
 
     {/* ई-बुक डेमो प्रीव्ह्यू पॉप-अप (Modal) */}
