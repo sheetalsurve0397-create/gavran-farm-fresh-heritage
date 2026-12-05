@@ -131,7 +131,8 @@ const values = period === 'current'
 {points.map((point, index) => <g key={labels[index]} onClick={() => setSelected(index)} className="cursor-pointer">
 <circle cx={point.x} cy={point.y} r={selected === index ? 7 : 5} fill={selected === index ? 'hsl(var(--gold))' : 'hsl(var(--primary))'} />
 )}
-{labels[selected]}: {values[selected]} {t(text('अंडी', 'अंडे', 'eggs'))}
+{labels[selected]}: {values[selected]} {t(text('अंडी', 'अंडे', 'eggs'))}</p></div>
+  
   <div className="rounded-lg bg-forest p-5 text-forest-foreground">
                 <div className="flex items-center gap-2"><IndianRupee className="size-5 text-gold" /><h4 className="font-bold">{t(text('आजचा आर्थिक हिशोब', 'आज का वित्तीय हिसाब', 'Today’s financial summary'))}</h4></div>
                 <div className="mt-5 space-y-3 text-sm">
