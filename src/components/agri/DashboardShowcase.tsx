@@ -43,7 +43,10 @@ export function DashboardPreview() {
   const [period, setPeriod] = useState<'current' | 'previous'>('current');
   const [selected, setSelected] = useState(6);
   const [showEbookDemo, setShowEbookDemo] = useState(false);
-  const values = period === 'current' ? [112, 124, 119, 132, 128, 141, 148] :;
+const values = period === 'current'
+  ? new Array(112, 124, 119, 132, 128, 141, 148)
+  : new Array(102, 110, 117, 115, 126, 132, 137);
+  
   const labels = lang === 'en'
     ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
     : lang === 'hi'
