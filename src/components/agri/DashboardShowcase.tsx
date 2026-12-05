@@ -129,10 +129,12 @@ const values = period === 'current'
                   {[34, 78, 122, 166].map((y) => <line key={y} x1="28" x2="672" y1={y} y2={y} stroke="hsl(var(--border))" strokeDasharray="4 4" />)}
                   <path d={path} fill="none" stroke="hsl(var(--primary))" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
 {points.map((point, index) => <g key={labels[index]} onClick={() => setSelected(index)} className="cursor-pointer">
-<circle cx={point.x} cy={point.y} r={selected === index ? 7 : 5} fill={selected === index ? 'hsl(var(--gold))' : 'hsl(var(--primary))'} />
-)}
-{labels[selected]}: {values[selected]} {t(text('अंडी', 'अंडे', 'eggs'))}</p></div>
-  
+  <circle cx={point.x} cy={point.y} r={selected === index ? 7 : 5} fill={selected === index ? 'hsl(var(--gold))' : 'hsl(var(--primary))'} />
+  <text x={point.x} y="185" textAnchor="middle" className="fill-muted-foreground text-xs">{labels[index]}</text>
+</g>)}
+</svg>
+<p className="mt-2 text-xs text-muted-foreground">{labels[selected]}: <strong className="text-primary">{values[selected]} {t(text('अंडी', 'अंडे', 'eggs'))}</strong></p>
+</div>
   <div className="rounded-lg bg-forest p-5 text-forest-foreground">
                 <div className="flex items-center gap-2"><IndianRupee className="size-5 text-gold" /><h4 className="font-bold">{t(text('आजचा आर्थिक हिशोब', 'आज का वित्तीय हिसाब', 'Today’s financial summary'))}</h4></div>
                 <div className="mt-5 space-y-3 text-sm">
