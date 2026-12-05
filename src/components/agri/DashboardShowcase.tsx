@@ -292,25 +292,22 @@ export function ServiceCards() {
         <h2 className="agri-title mt-2">{t(text('आमच्या सेवा', 'हमारी सेवाएं', 'Our services'))}</h2>
         <p className="mt-3 text-muted-foreground">{t(text('गावरान फार्मच्या रोजच्या गरजांसाठी सोपे आणि उपयोगी मराठी साधन.', 'देशी फार्म की रोज़ की ज़रूरतों के लिए आसान और उपयोगी साधन।', 'Simple, useful tools for the everyday needs of a desi farm.'))}</p>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {services.map((service) => <a key={service.title.en} href={SMART_TRACKER_URL} className="group overflow-hidden rounded-lg border border-border bg-card shadow-soft transition-transform hover:-translate-y-1" aria-label={`${t(service.title)} — ${t(text('डेमो पहा', 'डेमो देखें', 'view demo'))}`}>
           <div className="relative overflow-hidden">
             <img src={service.image} alt={t(service.title)} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-105" />
-<service.icon className="size-5" />
-
-
-{t(service.title)}
-{t(service.desc)}
-{t(text('डेमोमध्ये पहा', 'डेमो में देखें', 'Explore the demo'))}
-
-
-
-)}
-
-
-;
+            <span className="absolute bottom-3 left-3 flex size-10 items-center justify-center rounded-full bg-card text-primary shadow-soft"><service.icon className="size-5" /></span>
+          </div>
+          <div className="p-5">
+            <h3 className="min-h-14 text-lg leading-snug text-primary">{t(service.title)}</h3>
+            <p className="mt-2 min-h-16 text-sm leading-relaxed text-muted-foreground">{t(service.desc)}</p>
+            <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+              <span className="text-sm font-semibold text-primary">{t(text('डेमोमध्ये पहा', 'डेमो में देखें', 'Explore the demo'))}</span>
+              <span className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:translate-x-1"><ArrowRight className="size-4" /></span>
+            </div>
+          </div>
+        </a>)}
+      </div>
+    </div>
+  </section>;
 }
-
-<FollowUp>
-हा बदल **`DashboardShowcase.tsx`** मध्ये सेव्ह (Commit) केल्यानंतर आता फक्त **`EbookOffer.tsx`** आणि **`src/routes/index.tsx`** (ज्यामध्ये *"सर्व १५ प्रकरणे वाचा"* बटण आहे) उघडून त्यांचा कोड इथे पेस्ट करा; म्हणजे सर्व धडे पूर्णपणे लॉक होतील!
-</FollowUp>
