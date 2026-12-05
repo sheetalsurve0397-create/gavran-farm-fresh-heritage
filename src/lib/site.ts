@@ -13,7 +13,9 @@ export const INSTAGRAM_URL = 'https://instagram.com';
 // The official page URL has not been supplied; search by the supplied page name.
 export const FACEBOOK_URL = 'https://www.facebook.com/search/pages/?q=GavRan%20Farm';
 export const EBOOK_PAYMENT_URL = 'https://rzp.io/rzp/gavranfarm-ebook';
-export const FARM_OFFER = { launchDate: '2027-01-01', monthly: 99, yearly: 799, trialDays: 15, ebook: 75, ebookOriginal: 149 } as const;
+export const SMART_TRACKER_URL = 'https://gavran-farm.lovable.app';
+export const DIGITAL_STORE_URL = 'https://gavran-poultry-pathshala.lovable.app';
+export const FARM_OFFER = { launchDate: '2027-01-01', monthly: 99, yearly: 799, trialDays: 15, ebook: 75, ebookOriginal: 149, yearlyIncludesEbook: true } as const;
 
 export function whatsappLink(message?: string): string {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;

@@ -285,12 +285,12 @@
 /* Research-led AgriTech theme */
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.969760043 0.009509300 93.568231); --cream: var(--background); --card: oklch(1 0 0); --popover: var(--card);
+  --background: oklch(1 0 0); --cream: var(--background); --card: oklch(1 0 0); --popover: var(--card);
   --foreground: oklch(0.29 0.035 164); --card-foreground: var(--foreground); --popover-foreground: var(--foreground);
-  --primary: oklch(0.313411891 0.055997568 165.057958); --forest: var(--primary); --forest-deep: oklch(0.25 0.048 165); --primary-foreground: var(--card); --forest-foreground: var(--card);
-  --gold: oklch(0.766527761 0.138677225 91.059354); --gold-foreground: var(--primary); --soil: var(--primary);
-  --secondary: oklch(0.935 0.025 145); --secondary-foreground: var(--primary); --muted: oklch(0.949 0.012 90); --muted-foreground: oklch(0.49 0.018 160);
-  --accent: oklch(0.93 0.043 91); --accent-foreground: var(--primary); --border: oklch(0.907599958 0.015749762 86.428701); --input: var(--border); --ring: var(--primary);
+  --primary: oklch(0.289235425 0.051173371 163.623262328); --forest: var(--primary); --forest-deep: oklch(0.25 0.048 165); --primary-foreground: var(--card); --forest-foreground: var(--card);
+  --gold: oklch(0.724140428 0.137865550 78.757026954); --gold-foreground: var(--primary); --soil: var(--primary);
+  --secondary: oklch(0.935 0.025 145); --secondary-foreground: var(--primary); --muted: oklch(0.974 0.004 160); --muted-foreground: oklch(0.49 0.018 160);
+  --accent: oklch(0.93 0.043 91); --accent-foreground: var(--primary); --border: oklch(0.91 0.012 160); --input: var(--border); --ring: var(--primary);
   --stat-sage: oklch(0.94 0.045 145); --stat-honey: oklch(0.95 0.065 90); --stat-sky: oklch(0.94 0.035 225);
   --stat-rose: oklch(0.95 0.035 35); --stat-lilac: oklch(0.94 0.03 310); --stat-mint: oklch(0.94 0.05 170);
   --gradient-gold: linear-gradient(var(--gold),var(--gold));
@@ -334,3 +334,20 @@ progress { appearance: none; border: 0; border-radius: 4px; overflow: hidden; ba
 progress::-webkit-progress-bar { background: var(--secondary); }
 progress::-webkit-progress-value { background: var(--primary); }
 progress::-moz-progress-bar { background: var(--primary); }
+
+/* Executive SaaS presentation, using the shared semantic palette. */
+.header-nav-link { padding: 10px 9px; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--muted-foreground); border-radius: 4px; }
+.header-nav-link:hover { color: var(--primary); background: var(--secondary); }
+.dashboard-stage { position: relative; margin-bottom: 215px; }
+.dashboard-window { padding-bottom: 32px; }
+.laptop-base { position: relative; width: calc(100% + 24px); height: 15px; margin-left: -12px; background: var(--border); border-radius: 0 0 14px 14px; box-shadow: var(--shadow-soft); }
+.laptop-base::after { content: ''; display: block; width: 120px; height: 5px; margin-inline: auto; border-radius: 0 0 6px 6px; background: var(--muted-foreground); opacity: .3; }
+.dashboard-ebook { position: absolute; right: 32px; bottom: -195px; display: grid; grid-template-columns: 115px 1fr; gap: 22px; align-items: center; width: 355px; padding: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); box-shadow: var(--shadow-lift); }
+.mini-ebook-cover { min-height: 178px; padding: 15px 12px; border-left: 5px solid var(--gold); border-radius: 2px 5px 5px 2px; background: var(--forest); color: var(--forest-foreground); transform: perspective(600px) rotateY(-10deg) rotateZ(-3deg); box-shadow: var(--shadow-soft); }
+@media(max-width:767px) {
+ .header-nav-link { white-space: normal; }
+ .dashboard-stage { margin-bottom: 0; }
+ .dashboard-window { padding-bottom: 0; }
+ .laptop-base { display: none; }
+ .dashboard-ebook { position: relative; right: auto; bottom: auto; margin: 24px auto 0; width: min(100%, 355px); gap: 16px; }
+}

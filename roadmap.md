@@ -1,3 +1,12 @@
+# Agritech SaaS redesign
+- [x] Update palette, sticky navigation, language dropdown and requested external links
+- [x] Update homepage title, hero and trust strip
+- [x] Replace public founder identity with GavRan Farm Team
+- [x] Add annual e-book combo and post-payment steps
+- [ ] Refine dashboard, service cards and floating e-book
+- [ ] Verify mobile/desktop, offer tests and save
+- [x] External automatic PRO activation and e-book delivery confirmed by user; show immediate access in payment steps
+
 # Current homepage upgrade
 - [x] Add the newly uploaded visual to Chapter 1 of the poultry guide
 - [x] Add the uploaded incubator visual to Chapter 2 of the poultry guide

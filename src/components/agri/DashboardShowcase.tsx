@@ -1,8 +1,8 @@
-import { Link } from '@tanstack/react-router';
-import { ArrowRight, ArrowUpRight, Baby, Bird, CircleHelp, Egg, IndianRupee, LayoutDashboard, Package, Settings, Sprout, Timer, TrendingUp, Wallet } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Baby, Bird, BookOpen, CircleHelp, Egg, IndianRupee, LayoutDashboard, Package, Sprout, Timer, TrendingUp, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { text } from '@/lib/agri-content';
+import { DIGITAL_STORE_URL, FARM_OFFER, SMART_TRACKER_URL } from '@/lib/site';
 import { useLang, useT } from '@/lib/i18n';
 import hensPhoto from '@/assets/product-desi-hens.jpg';
 import chicksPhoto from '@/assets/product-chicks-1day.jpg';
@@ -15,7 +15,6 @@ const navigation = [
   { id: 'eggs', icon: Egg, label: text('अंडी व इनक्युबेटर', 'अंडे व इनक्यूबेटर', 'Eggs & incubator') },
   { id: 'feed', icon: Package, label: text('खाद्य व्यवस्थापन', 'फ़ीड प्रबंधन', 'Feed management') },
   { id: 'accounts', icon: Wallet, label: text('हिशोब व रिपोर्ट', 'हिसाब व रिपोर्ट', 'Accounts & reports') },
-  { id: 'settings', icon: Settings, label: text('सेटिंग्ज', 'सेटिंग्स', 'Settings') },
   { id: 'help', icon: CircleHelp, label: text('मदत व समर्थन', 'मदद व समर्थन', 'Help & support') },
 ];
 
@@ -33,12 +32,12 @@ export function DashboardPreview() {
       : ['सोम', 'मंगळ', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि'];
   const activeItem = navigation.find((item) => item.id === active) ?? navigation[0];
   const stats = [
-    { icon: Bird, label: text('एकूण कोंबड्या', 'कुल मुर्गियाँ', 'Total hens'), value: '250', color: 'bg-stat-sage' },
-    { icon: Egg, label: text('आजची अंडी उत्पादन', 'आज का अंडा उत्पादन', 'Today’s egg production'), value: '148', color: 'bg-stat-honey' },
-    { icon: Sprout, label: text('उबवणीसाठी अंडी', 'उबवणी के लिए अंडे', 'Eggs for hatching'), value: '120', color: 'bg-stat-sky' },
-    { icon: Timer, label: text('इनक्युबेटरमधील अंडी', 'इनक्यूबेटर में अंडे', 'Eggs in incubator'), value: '100', color: 'bg-stat-rose' },
-    { icon: Baby, label: text('उबवलेली पिल्ले', 'उबवले हुए चूज़े', 'Hatched chicks'), value: '90', color: 'bg-stat-lilac' },
-    { icon: Package, label: text('खाद्याचा साठा', 'फ़ीड स्टॉक', 'Feed stock'), value: '75 kg', color: 'bg-stat-mint' },
+    { icon: Bird, label: text('एकूण कोंबड्या', 'कुल मुर्गियाँ', 'Total hens'), value: '250' },
+    { icon: Egg, label: text('आजची अंडी', 'आज का अंडा उत्पादन', 'Today’s egg production'), value: '148' },
+    { icon: Sprout, label: text('उबवणीसाठी अंडी', 'उबवणी के लिए अंडे', 'Eggs for hatching'), value: '120' },
+    { icon: Timer, label: text('इनक्युबेटरमधील अंडी', 'इनक्यूबेटर में अंडे', 'Eggs in incubator'), value: '100' },
+    { icon: Baby, label: text('उबवलेली पिल्ले', 'उबवले हुए चूज़े', 'Hatched chicks'), value: '90' },
+    { icon: Package, label: text('खाद्याचा साठा', 'फ़ीड स्टॉक', 'Feed stock'), value: '75 kg' },
   ];
   const points = values.map((value, index) => ({
     x: 34 + index * 105,
@@ -57,7 +56,8 @@ export function DashboardPreview() {
         <span className="rounded-full bg-secondary px-4 py-2 text-xs font-bold text-primary">{t(text('इंटरॲक्टिव्ह नमुना', 'इंटरैक्टिव नमूना', 'INTERACTIVE SAMPLE'))}</span>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-lift">
+      <div className="dashboard-stage">
+      <div className="dashboard-window overflow-hidden rounded-lg border border-border bg-card shadow-lift">
         <div className="flex items-center gap-2 border-b border-border bg-muted px-4 py-3">
           <div className="flex gap-1.5" aria-hidden="true"><span className="size-2.5 rounded-full bg-muted-foreground/40" /><span className="size-2.5 rounded-full bg-gold/70" /><span className="size-2.5 rounded-full bg-primary/60" /></div>
           <span className="mx-auto text-xs font-semibold text-muted-foreground">GavRan Farm · Smart Tracker</span>
@@ -70,13 +70,13 @@ export function DashboardPreview() {
               <div><p className="text-sm font-bold">GavRan Farm</p><p className="text-xs text-forest-foreground/60">Smart Tracker</p></div>
             </div>
             <nav className="flex gap-2 md:flex-col" aria-label={t(text('डॅशबोर्ड विभाग', 'डैशबोर्ड अनुभाग', 'Dashboard sections'))}>
-              {navigation.map((item) => <button
+              {navigation.map((item) => <Button variant="ghost"
                 key={item.id}
                 type="button"
                 aria-pressed={active === item.id}
                 onClick={() => setActive(item.id)}
-                className={`flex min-w-44 items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors md:w-full md:min-w-0 ${active === item.id ? 'bg-gold font-bold text-gold-foreground' : 'text-forest-foreground/75 hover:bg-forest-foreground/10 hover:text-forest-foreground'}`}
-              ><item.icon className="size-4 shrink-0" />{t(item.label)}</button>)}
+                className={`flex h-auto min-w-44 justify-start items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors md:w-full md:min-w-0 ${active === item.id ? 'bg-gold font-bold text-gold-foreground' : 'text-forest-foreground/75 hover:bg-forest-foreground/10 hover:text-forest-foreground'}`}
+              ><item.icon className="size-4 shrink-0" />{t(item.label)}</Button>)}
             </nav>
           </aside>
 
@@ -87,17 +87,17 @@ export function DashboardPreview() {
             </div>
 
             <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
-              {stats.map((stat) => <article key={stat.label.en} className={`rounded-xl p-4 ${stat.color}`}>
-                <div className="flex items-start justify-between gap-2"><stat.icon className="size-5 text-primary" /><ArrowUpRight className="size-3.5 text-primary/45" /></div>
+              {stats.map((stat) => <article key={stat.label.en} className="rounded-lg border border-border bg-card p-4">
+                <div className="flex items-start justify-between gap-2"><span className="flex size-9 items-center justify-center rounded border border-border text-primary"><stat.icon className="size-5" /></span><ArrowUpRight className="size-3.5 text-gold" /></div>
                 <p className="mt-3 text-xs leading-snug text-muted-foreground">{t(stat.label)}</p>
                 <p className="mt-1 text-2xl font-bold text-primary">{stat.value}</p>
               </article>)}
             </div>
 
             <div className="mt-5 grid gap-4 xl:grid-cols-[1.55fr_.75fr]">
-              <div className="min-w-0 rounded-xl border border-border bg-background p-4">
+              <div className="min-w-0 rounded-lg border border-border bg-background p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h4 className="font-bold text-primary">{t(text('अंडी उत्पादनाचा कल', 'अंडा उत्पादन का रुझान', 'Egg production trend'))}</h4>
+                  <h4 className="font-bold text-primary">{t(text('अंडी उत्पादनाचा ट्रेंड', 'अंडा उत्पादन का रुझान', 'Egg production trend'))}</h4>
                   <select aria-label={t(text('उत्पादन आठवडा निवडा', 'उत्पादन सप्ताह चुनें', 'Select production week'))} value={period} onChange={(event) => { setPeriod(event.target.value === 'current' ? 'current' : 'previous'); setSelected(6); }} className="rounded-md border border-border bg-card px-2 py-1 text-xs text-primary">
                     <option value="current">{t(text('हा आठवडा', 'यह सप्ताह', 'This week'))}</option>
                     <option value="previous">{t(text('मागील आठवडा', 'पिछला सप्ताह', 'Last week'))}</option>
@@ -112,16 +112,16 @@ export function DashboardPreview() {
                   {points.map((point, index) => <circle key={point.x} cx={point.x} cy={point.y} r={selected === index ? 7 : 5} fill={selected === index ? 'var(--gold)' : 'var(--card)'} stroke="var(--primary)" strokeWidth="3" className="cursor-pointer" onClick={() => setSelected(index)} />)}
                 </svg>
                 <div className="grid grid-cols-7 gap-1">
-                  {labels.map((label, index) => <button key={label} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)} className={`rounded-md px-1 py-1.5 text-xs ${selected === index ? 'bg-gold font-bold text-gold-foreground' : 'text-muted-foreground hover:bg-secondary'}`}>{label}</button>)}
+                  {labels.map((label, index) => <Button variant="ghost" key={label} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)} className={`h-8 rounded-md px-1 py-1.5 text-xs ${selected === index ? 'bg-gold font-bold text-gold-foreground' : 'text-muted-foreground hover:bg-secondary'}`}>{label}</Button>)}
                 </div>
                 <p className="mt-3 border-t border-border pt-3 text-center text-sm text-primary"><strong>{labels[selected] ?? ''}: {values[selected] ?? 0}</strong> {t(text('अंडी', 'अंडे', 'eggs'))}</p>
               </div>
 
-              <div className="rounded-xl bg-forest p-5 text-forest-foreground">
+              <div className="rounded-lg bg-forest p-5 text-forest-foreground">
                 <div className="flex items-center gap-2"><IndianRupee className="size-5 text-gold" /><h4 className="font-bold">{t(text('आजचा आर्थिक हिशोब', 'आज का वित्तीय हिसाब', 'Today’s financial summary'))}</h4></div>
                 <div className="mt-5 space-y-3 text-sm">
-                  <div className="flex justify-between gap-3 text-forest-foreground/75"><span>{t(text('आजची उत्पन्न', 'आज की आय', 'Today’s income'))}</span><span>₹ 2,400</span></div>
-                  <div className="flex justify-between gap-3 text-forest-foreground/75"><span>{t(text('आजचा खर्च', 'आज का खर्च', 'Today’s expenses'))}</span><span>₹ 1,400</span></div>
+                  <div className="flex justify-between gap-3 text-forest-foreground/75"><span>{t(text('आजची विक्री', 'आज की आय', 'Today’s income'))}</span><span>₹ 1,850</span></div>
+                  <div className="flex justify-between gap-3 text-forest-foreground/75"><span>{t(text('आजचा खर्च', 'आज का खर्च', 'Today’s expenses'))}</span><span>₹ 850</span></div>
                 </div>
                 <div className="mt-5 rounded-lg border border-gold/40 bg-forest-foreground/5 p-4">
                   <p className="text-sm text-gold">{t(text('आजचा नफा', 'आज का लाभ', 'Today’s profit'))}</p>
@@ -133,7 +133,13 @@ export function DashboardPreview() {
           </div>
         </div>
       </div>
-      <div className="mt-7 text-center"><Button asChild variant="farm" size="lg"><Link to="/demo">{t(text('संपूर्ण मोफत डेमो उघडा', 'पूरा मुफ़्त डेमो खोलें', 'Open the full free demo'))}<ArrowRight /></Link></Button></div>
+      <div className="laptop-base" aria-hidden="true" />
+      <a href={DIGITAL_STORE_URL} className="dashboard-ebook group" aria-label={t(text('ई-बुक ₹75 — डिजिटल स्टोअर', 'ई-बुक ₹75 — डिजिटल स्टोर', 'E-book ₹75 — digital store'))}>
+        <div className="mini-ebook-cover"><BookOpen className="size-5 text-gold"/><span className="mt-3 block text-xs font-bold">GavRan Farm</span><span className="mt-3 block text-sm font-bold leading-snug">{t(text('गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत', 'देशी पोल्ट्री: शुरुआत से बिक्री तक', 'Desi poultry: from zero to sales'))}</span><span className="mt-4 block text-xs text-gold">15 {t(text('धडे', 'अध्याय', 'chapters'))} · PDF</span></div>
+        <div className="min-w-0"><p className="text-xs font-bold text-muted-foreground">{t(text('तुमच्या फार्मची ज्ञानसाथ', 'आपके फार्म का ज्ञान साथी', 'YOUR FARMING COMPANION'))}</p><p className="mt-2 text-3xl font-bold text-primary">₹{FARM_OFFER.ebook}</p><p className="mt-1 text-sm text-muted-foreground">{t(text('१५ धडे · संपूर्ण मार्गदर्शिका', '15 अध्याय · संपूर्ण गाइड', '15 chapters · complete guide'))}</p><span className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-primary">{t(text('ई-बुक पहा', 'ई-बुक देखें', 'Explore e-book'))}<ArrowRight className="size-4 transition-transform group-hover:translate-x-1"/></span></div>
+      </a>
+      </div>
+      <div className="mt-7 text-center"><Button asChild variant="farm" size="lg"><a href={SMART_TRACKER_URL}>{t(text('संपूर्ण मोफत डेमो उघडा', 'पूरा मुफ़्त डेमो खोलें', 'Open the full free demo'))}<ArrowRight /></a></Button></div>
     </div>
   </section>;
 }
@@ -155,7 +161,7 @@ export function ServiceCards() {
         <p className="mt-3 text-muted-foreground">{t(text('गावरान फार्मच्या रोजच्या गरजांसाठी सोपे आणि उपयोगी मराठी साधन.', 'देशी फार्म की रोज़ की ज़रूरतों के लिए आसान और उपयोगी साधन।', 'Simple, useful tools for the everyday needs of a desi farm.'))}</p>
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((service) => <Link key={service.title.en} to="/demo" className="group overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-transform hover:-translate-y-1" aria-label={`${t(service.title)} — ${t(text('डेमो पहा', 'डेमो देखें', 'view demo'))}`}>
+        {services.map((service) => <a key={service.title.en} href={SMART_TRACKER_URL} className="group overflow-hidden rounded-lg border border-border bg-card shadow-soft transition-transform hover:-translate-y-1" aria-label={`${t(service.title)} — ${t(text('डेमो पहा', 'डेमो देखें', 'view demo'))}`}>
           <div className="relative overflow-hidden">
             <img src={service.image} alt={t(service.title)} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-105" />
             <span className="absolute bottom-3 left-3 flex size-10 items-center justify-center rounded-full bg-card text-primary shadow-soft"><service.icon className="size-5" /></span>
@@ -168,7 +174,7 @@ export function ServiceCards() {
               <span className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:translate-x-1"><ArrowRight className="size-4" /></span>
             </div>
           </div>
-        </Link>)}
+        </a>)}
       </div>
     </div>
   </section>;

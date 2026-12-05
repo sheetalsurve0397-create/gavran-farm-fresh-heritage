@@ -1,6 +1,6 @@
 import { FARM_ADDRESS } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
-import { Camera, Eye, Sprout, ShieldCheck, ScanEye } from "lucide-react";
+import { Eye, Sprout, ShieldCheck, ScanEye } from "lucide-react";
 import { FarmGallery } from "@/components/site/FarmGallery";
 import { AppPromo } from "@/components/site/AppPromo";
 import { Features } from "@/components/site/Features";
@@ -41,10 +41,10 @@ function AboutPage() {
       <div className="mt-14"><FarmGallery /></div>
     </section>
     <section className="bg-secondary/60 py-16"><div className="mx-auto max-w-7xl px-4 lg:px-6">
-      <SectionHeading title={t({ mr: "या दृष्टिकोनामागील व्यक्ती", en: "The Person Behind the Vision" })} />
+      <SectionHeading title="GavRan Farm Team" />
       <div className="grid items-center gap-8 md:grid-cols-[280px_1fr]">
-        <div className="flex aspect-square items-center justify-center rounded-lg border-2 border-dashed border-border bg-background" aria-label={t({ mr: "संस्थापकांचा फोटो", en: "Founder's photo" })}><Camera className="size-12 text-soil/50" /></div>
-        <div><p className="font-bold text-primary">{t({ mr: "संस्थापक, GavRan Farm", en: "Founder, GavRan Farm" })}</p><p className="mt-3 text-lg">{t({ mr: "गावरान कुक्कुटपालन आणि शेतकऱ्यांसाठी सोप्या तंत्रज्ञानाच्या ध्यासातून उभा राहिलेला उपक्रम.", en: "An initiative driven by a passion for desi poultry and simple technology for farmers." })}</p><blockquote className="mt-6 border-l-4 border-gold pl-5 font-accent text-xl leading-relaxed text-primary">“{t(about.founderQuote)}”</blockquote></div>
+        <img src="/gavranfarm-logo.jpg" alt="GavRan Farm Team" width="240" height="240" className="mx-auto size-52 rounded-full" loading="lazy" />
+        <div><p className="font-bold text-primary">GavRan Farm Team</p><p className="mt-3 text-lg">{t({ mr: "गावरान कुक्कुटपालन आणि शेतकऱ्यांसाठी सोप्या तंत्रज्ञानाच्या ध्यासातून उभा राहिलेला उपक्रम.", en: "An initiative driven by a passion for desi poultry and simple technology for farmers." })}</p><blockquote className="mt-6 border-l-4 border-gold pl-5 font-accent text-xl leading-relaxed text-primary">“{t(about.founderQuote)}”</blockquote></div>
       </div>
     </div></section>
     <section className="mx-auto max-w-7xl px-4 py-16 lg:px-6">

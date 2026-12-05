@@ -1,17 +1,16 @@
-import { Link } from '@tanstack/react-router';
 import { ArrowRight, Headphones, Leaf, MonitorSmartphone, Play, ShieldCheck, Sprout, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { text } from '@/lib/agri-content';
 import { useLang, useT } from '@/lib/i18n';
-import { whatsappLink } from '@/lib/site';
+import { DIGITAL_STORE_URL, SMART_TRACKER_URL, whatsappLink } from '@/lib/site';
 import farmPhoto from '@/assets/hero-desi-poultry.jpg';
 
 const trustItems = [
-  { icon: ShieldCheck, label: text('सुरक्षित आणि विश्वासार्ह डेटा व्यवस्थापन', 'सुरक्षित और भरोसेमंद डेटा प्रबंधन', 'Secure and reliable data management') },
-  { icon: TrendingUp, label: text('शेती व्यवसायात वाढती प्रगती', 'खेती के व्यवसाय में बढ़ती प्रगति', 'Growing progress in your farm business') },
+  { icon: ShieldCheck, label: text('सुरक्षित डेटा व्यवस्थापन', 'सुरक्षित और भरोसेमंद डेटा प्रबंधन', 'Secure and reliable data management') },
+  { icon: TrendingUp, label: text('वाढती प्रगती', 'खेती के व्यवसाय में बढ़ती प्रगति', 'Growing progress in your farm business') },
   { icon: Headphones, label: text('24x7 सपोर्ट (WhatsApp + Call)', '24x7 सपोर्ट (WhatsApp + Call)', '24x7 support (WhatsApp + Call)') },
-  { icon: MonitorSmartphone, label: text('मोबाईल आणि डेस्कटॉप दोन्हीवर उपलब्ध', 'मोबाइल और डेस्कटॉप दोनों पर उपलब्ध', 'Available on mobile and desktop') },
-  { icon: Leaf, label: text('नैसर्गिक आणि आरोग्यदायी पालन', 'प्राकृतिक और स्वस्थ पालन', 'Natural and healthy poultry care') },
+  { icon: MonitorSmartphone, label: text('मोबाईल व डेस्कटॉप', 'मोबाइल और डेस्कटॉप दोनों पर उपलब्ध', 'Available on mobile and desktop') },
+  { icon: Leaf, label: text('नैसर्गिक पालन', 'प्राकृतिक और स्वस्थ पालन', 'Natural and healthy poultry care') },
 ];
 
 export function HeroShowcase() {
@@ -26,9 +25,9 @@ export function HeroShowcase() {
         </p>
         <h1 className="mt-6 max-w-3xl">
           {lang === 'mr'
-            ? <>गावरान कुक्कुटपालनाचा <em className="font-accent not-italic text-gold">आधुनिक</em> आणि पारदर्शक प्रवास.</>
+            ? <>गावरान कुक्कुटपालनाचा <em className="not-italic text-gold">आधुनिक आणि पारदर्शक प्रवास.</em></>
             : lang === 'hi'
-              ? <>देशी कुक्कुटपालन की <em className="font-accent not-italic text-gold">आधुनिक</em> और पारदर्शी यात्रा।</>
+              ? <>देशी कुक्कुटपालन की <em className="not-italic text-gold">आधुनिक और पारदर्शी यात्रा।</em></>
               : <>An honest, <em className="font-accent not-italic text-gold">modern</em> journey in desi poultry.</>}
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-forest-foreground/80">
@@ -40,10 +39,10 @@ export function HeroShowcase() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild variant="gold" size="xl">
-            <Link to="/demo"><Play fill="currentColor" />{t(text('डेमो पहा', 'डेमो देखें', 'Watch the demo'))}</Link>
+            <a href={SMART_TRACKER_URL}><Play fill="currentColor" />{t(text('डेमो पहा', 'डेमो देखें', 'Watch the demo'))}</a>
           </Button>
           <Button asChild variant="pineOutline" size="xl">
-            <Link to="/auth">{t(text('मोफत सुरुवात करा', 'मुफ़्त शुरुआत करें', 'Get started free'))}<ArrowRight /></Link>
+            <a href={DIGITAL_STORE_URL}>{t(text('डिजिटल स्टोअर (ई-बुक ₹75)', 'डिजिटल स्टोर (ई-बुक ₹75)', 'Digital store (E-book ₹75)'))}<ArrowRight /></a>
           </Button>
         </div>
         <p className="mt-5 text-sm text-forest-foreground/65">
