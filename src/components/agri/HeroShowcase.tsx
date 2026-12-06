@@ -2,7 +2,7 @@ import { ArrowRight, Headphones, Leaf, MonitorSmartphone, Play, ShieldCheck, Spr
 import { Button } from '@/components/ui/button';
 import { text } from '@/lib/agri-content';
 import { useLang, useT } from '@/lib/i18n';
-import { DIGITAL_STORE_URL, SMART_TRACKER_URL, whatsappLink } from '@/lib/site';
+import { EBOOK_PAYMENT_URL, whatsappLink } from '@/lib/site';
 import farmPhoto from '@/assets/hero-desi-poultry.jpg';
 
 const trustItems = [
@@ -35,12 +35,14 @@ export function HeroShowcase() {
             'प्रगत तंत्रज्ञानाच्या मदतीने आपल्या गावरान फार्मचे स्मार्ट व्यवस्थापन करा आणि अधिक नफा मिळवा.',
             'आधुनिक तकनीक की मदद से अपने देशी फार्म का स्मार्ट प्रबंधन करें और अधिक लाभ कमाएं।',
             'Manage your desi farm smartly with modern technology and work towards better profits.',
-          ))}
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild variant="gold" size="xl">
-            <a href={SMART_TRACKER_URL}><Play fill="currentColor" />{t(text('डेमो पहा', 'डेमो देखें', 'Watch the demo'))}</a>
-          </Button>
+               <div className="mt-8 flex flex-wrap gap-3">
+       <Button asChild variant="gold" size="xl">
+         <a href="#dashboard"><Play fill="currentColor" />{t(text('डेमो पहा', 'डेमो देखें', 'Watch the demo'))}</a>
+       </Button>
+       <Button asChild variant="pineOutline" size="xl">
+         <a href={EBOOK_PAYMENT_URL} target="_blank" rel="noopener noreferrer">{t(text('ई-बुक खरेदी करा (₹75)', 'ई-बुक खरीदें (₹75)', 'Buy E-book (₹75)'))}<ArrowRight /></a>
+       </Button>
+     </div>
           <Button asChild variant="pineOutline" size="xl">
             <a href={DIGITAL_STORE_URL}>{t(text('डिजिटल स्टोअर (ई-बुक ₹75)', 'डिजिटल स्टोर (ई-बुक ₹75)', 'Digital store (E-book ₹75)'))}<ArrowRight /></a>
           </Button>
