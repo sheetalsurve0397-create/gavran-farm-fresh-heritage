@@ -2,7 +2,7 @@ import { ArrowUpRight, BookOpen, Check, CreditCard, LogIn, ShieldCheck } from 'l
 import { Button } from '@/components/ui/button';
 import { text } from '@/lib/agri-content';
 import { useT } from '@/lib/i18n';
-import { FARM_OFFER, SMART_TRACKER_URL, WHATSAPP_DISPLAY, whatsappLink } from '@/lib/site';
+import { FARM_OFFER, MONTHLY_PLAN_PAYMENT_URL, YEARLY_PLAN_PAYMENT_URL, WHATSAPP_DISPLAY, whatsappLink } from '@/lib/site';
 
 export function ComboPlans() {
   const t = useT();
@@ -27,7 +27,7 @@ export function ComboPlans() {
           <p className="mt-3 text-4xl font-bold text-primary">₹{FARM_OFFER[plan]}<span className="ml-1 text-sm font-normal text-muted-foreground">/{plan === 'yearly' ? t(text('वर्ष', 'वर्ष', 'year')) : t(text('महिना', 'महीना', 'month'))}</span></p>
           <p className="mt-5 flex items-start gap-2 text-sm text-muted-foreground"><Check className="size-4 shrink-0 text-primary"/>{t(text('बॅच, अंडी, खाद्य, लसीकरण आणि हिशोब', 'बैच, अंडे, फ़ीड, टीकाकरण और हिसाब', 'Batches, eggs, feed, vaccination & accounts'))}</p>
           {plan === 'yearly' && <p className="mt-4 border-y border-border py-4 text-sm font-semibold leading-relaxed text-primary">{t(text('वार्षिक प्लॅन (₹799) घ्या आणि ₹75 चे १५-धड्यांचे गावरान कुक्कुटपालन ई-बुक पूर्णपणे मोफत मिळवा!', 'वार्षिक प्लान (₹799) लें और ₹75 की 15-अध्याय वाली देशी पोल्ट्री ई-बुक बिल्कुल मुफ़्त पाएं!', 'Get the ₹799 annual plan and receive the ₹75, 15-chapter desi poultry e-book completely free!'))}</p>}
-          <Button asChild variant={plan === 'yearly' ? 'gold' : 'farm'} className="mt-auto w-full translate-y-3"><a href={SMART_TRACKER_URL}>{t(text('प्लॅन निवडा', 'प्लान चुनें', 'Choose plan'))}<ArrowUpRight/></a></Button>
+          <Button asChild variant={plan === 'yearly' ? 'gold' : 'farm'} className="mt-auto w-full translate-y-3"><a href={plan === 'yearly' ? YEARLY_PLAN_PAYMENT_URL : MONTHLY_PLAN_PAYMENT_URL} target="_blank" rel="noopener noreferrer">{t(text('प्लॅन निवडा', 'प्लान चुनें', 'Choose plan'))}<ArrowUpRight/></a></Button>
         </article>)}
       </div>
     </div>
