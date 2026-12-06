@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, Baby, Bird, CircleHelp, Egg, IndianRupee, Lay
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { text } from '@/lib/agri-content';
-import { EBOOK_PAYMENT_URL, FARM_OFFER, SMART_TRACKER_URL } from '@/lib/site';
+import { EBOOK_PAYMENT_URL, FARM_OFFER } from '@/lib/site';
 import { useLang, useT } from '@/lib/i18n';
 import hensPhoto from '@/assets/product-desi-hens.jpg';
 import chicksPhoto from '@/assets/product-chicks-1day.jpg';
@@ -286,7 +286,7 @@ export function ServiceCards() {
         <p className="mt-3 text-muted-foreground">{t(text('गावरान फार्मच्या रोजच्या गरजांसाठी सोपे आणि उपयोगी मराठी साधन.', 'देशी फार्म की रोज़ की ज़रूरतों के लिए आसान और उपयोगी साधन।', 'Simple, useful tools for the everyday needs of a desi farm.'))}</p>
       </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((service) => <a key={service.title.en} href={SMART_TRACKER_URL} className="group overflow-hidden rounded-lg border border-border bg-card shadow-soft transition-transform hover:-translate-y-1" aria-label={`${t(service.title)} — ${t(text('डेमो पहा', 'डेमो देखें', 'view demo'))}`}>
+        {services.map((service) => <a key={service.title.en} href="#dashboard" className="group overflow-hidden rounded-lg border border-border bg-card shadow-soft transition-transform hover:-translate-y-1" aria-label={`${t(service.title)} — ${t(text('डेमो पहा', 'डेमो देखें', 'view demo'))}`}>
           <div className="relative overflow-hidden">
             <img src={service.image} alt={t(service.title)} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-105" />
             <span className="absolute bottom-3 left-3 flex size-10 items-center justify-center rounded-full bg-card text-primary shadow-soft"><service.icon className="size-5" /></span>
