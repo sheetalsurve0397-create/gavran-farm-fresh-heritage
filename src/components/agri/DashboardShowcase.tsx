@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, Baby, Bird, CircleHelp, Egg, IndianRupee, Lay
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { text } from '@/lib/agri-content';
-import { DIGITAL_STORE_URL, FARM_OFFER, SMART_TRACKER_URL } from '@/lib/site';
+import { EBOOK_PAYMENT_URL, FARM_OFFER, SMART_TRACKER_URL } from '@/lib/site';
 import { useLang, useT } from '@/lib/i18n';
 import hensPhoto from '@/assets/product-desi-hens.jpg';
 import chicksPhoto from '@/assets/product-chicks-1day.jpg';
@@ -257,7 +257,7 @@ const values = period === 'current'
               <p className="text-2xl font-bold text-primary">₹{FARM_OFFER.ebook}</p>
             </div>
             <Button asChild variant="farm" size="lg">
-              <a href={DIGITAL_STORE_URL}>
+              <a href={EBOOK_PAYMENT_URL} target="_blank" rel="noopener noreferrer">
                 संपूर्ण ई-बुक खरेदी करा — ₹{FARM_OFFER.ebook}
                 <ArrowRight />
               </a>
