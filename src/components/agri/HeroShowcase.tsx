@@ -34,7 +34,8 @@ export function HeroShowcase() {
           {t(text(
             'प्रगत तंत्रज्ञानाच्या मदतीने आपल्या गावरान फार्मचे स्मार्ट व्यवस्थापन करा आणि अधिक नफा मिळवा.',
             'आधुनिक तकनीक की मदद से अपने देशी फार्म का स्मार्ट प्रबंधन करें और अधिक लाभ कमाएं।',
-            'Manage your desi farm smartly with modern technology and work towards better profits.',
+            'Manage your desi farm smartly with modern technology and work towards better profits.',))}
+        </p>
                <div className="mt-8 flex flex-wrap gap-3">
        <Button asChild variant="gold" size="xl">
          <a href="#dashboard"><Play fill="currentColor" />{t(text('डेमो पहा', 'डेमो देखें', 'Watch the demo'))}</a>
@@ -43,10 +44,6 @@ export function HeroShowcase() {
          <a href={EBOOK_PAYMENT_URL} target="_blank" rel="noopener noreferrer">{t(text('ई-बुक खरेदी करा (₹75)', 'ई-बुक खरीदें (₹75)', 'Buy E-book (₹75)'))}<ArrowRight /></a>
        </Button>
      </div>
-          <Button asChild variant="pineOutline" size="xl">
-            <a href={DIGITAL_STORE_URL}>{t(text('डिजिटल स्टोअर (ई-बुक ₹75)', 'डिजिटल स्टोर (ई-बुक ₹75)', 'Digital store (E-book ₹75)'))}<ArrowRight /></a>
-          </Button>
-        </div>
         <p className="mt-5 text-sm text-forest-foreground/65">
           {t(text('मोफत इंटरॲक्टिव्ह डेमो · कोणतेही पेमेंट आवश्यक नाही', 'मुफ़्त इंटरैक्टिव डेमो · कोई भुगतान आवश्यक नहीं', 'Free interactive demo · no payment required'))}
         </p>
