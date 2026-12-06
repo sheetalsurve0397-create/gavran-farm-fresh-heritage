@@ -67,7 +67,7 @@ const values = period === 'current'
   }));
   const path = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ');
 
-  return <section className="agri-section bg-background">
+  return <section id="dashboard" className="scroll-mt-20 agri-section bg-background">
     <div className="agri-wrap">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
         <div>
