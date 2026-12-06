@@ -1,8 +1,7 @@
-import { ArrowRight, ArrowUpRight, Baby, Bird, CircleHelp, Egg, IndianRupee, LayoutDashboard, Lock, Package, Sprout, Timer, TrendingUp, Wallet, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Baby, Bird, CircleHelp, Egg, IndianRupee, LayoutDashboard, Package, Sprout, Timer, TrendingUp, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { text } from '@/lib/agri-content';
-import { EBOOK_PAYMENT_URL, FARM_OFFER } from '@/lib/site';
 import { useLang, useT } from '@/lib/i18n';
 import hensPhoto from '@/assets/product-desi-hens.jpg';
 import chicksPhoto from '@/assets/product-chicks-1day.jpg';
@@ -18,31 +17,12 @@ const navigation = [
   { id: 'help', icon: CircleHelp, label: text('मदत व समर्थन', 'मदद व समर्थन', 'Help & support') },
 ];
 
-const ebookChapters = [
-  { num: 1, title: 'गावरान कुक्कुटपालनाची ओळख व व्यवसायाची पूर्वतयारी', free: true },
-  { num: 2, title: 'कमी खर्चात आदर्श व हवेशीर शेड बांधणीचे नियोजन', free: false },
-  { num: 3, title: 'अस्सल गावरान कोंबड्या व पिल्लांची अचूक निवड कशी करावी?', free: false },
-  { num: 4, title: 'अंडी उबवणी व घरगुती/आधुनिक इनक्युबेटर व्यवस्थापन', free: false },
-  { num: 5, title: '१ ते ३० दिवसांच्या पिल्लांची विशेष काळजी आणि ब्रूडिंग', free: false },
-  { num: 6, title: 'पिल्लांपासून मोठ्या कोंबड्यांपर्यंतचे संतुलित खाद्य व्यवस्थापन', free: false },
-  { num: 7, title: 'खाद्य खर्च कमी करण्यासाठी घरगुती व नैसर्गिक चारा पर्याय', free: false },
-  { num: 8, title: 'संपूर्ण लसीकरण वेळापत्रक (रोग प्रतिबंध)', free: false },
-  { num: 9, title: 'ऋतूमानानुसार कोंबड्यांची विशेष काळजी', free: false },
-  { num: 10, title: 'बॅच व्यवस्थापन आणि रोजच्या नोंदी ठेवण्याचे महत्त्व', free: false },
-  { num: 11, title: 'जैवसुरक्षा (Biosecurity) आणि फार्म स्वच्छतेचे नियम', free: false },
-  { num: 12, title: 'शुद्ध गावरान अंडी व कोंबड्यांची थेट विक्री आणि मार्केटिंग', free: false },
-  { num: 13, title: 'दैनंदिन खर्च, विक्री आणि नफा-तोट्याचा अचूक हिशोब', free: false },
-  { num: 14, title: 'GavRan Farm स्मार्ट ट्रॅकर ॲपचा प्रभावी वापर कसा करावा?', free: false },
-  { num: 15, title: 'लहान सुरुवातीपासून मोठ्या यशस्वी गावरान फार्मकडे वाटचाल', free: false },
-];
-
 export function DashboardPreview() {
   const t = useT();
   const { lang } = useLang();
   const [active, setActive] = useState('dashboard');
   const [period, setPeriod] = useState<'current' | 'previous'>('current');
   const [selected, setSelected] = useState(6);
-  const [showEbookDemo, setShowEbookDemo] = useState(false);
 const values = period === 'current'
   ? new Array(112, 124, 119, 132, 128, 141, 148)
   : new Array(102, 110, 117, 115, 126, 132, 137);
@@ -154,118 +134,8 @@ const values = period === 'current'
       <div className="laptop-base" aria-hidden="true" />
       </div>
 
-      {/* नवीन 3D ई-बुक कार्ड (ओव्हरलॅपशिवाय आणि क्लिक केल्यावर डेमो उघडणारे) */}
-      <div className="mx-auto mt-8 max-w-2xl rounded-xl border border-border bg-card p-5 shadow-soft">
-        <div className="flex flex-col items-center gap-5 sm:flex-row">
-          <button
-            type="button"
-            onClick={() => setShowEbookDemo(true)}
-            className="w-32 shrink-0 overflow-hidden rounded-lg border border-border shadow-md transition-transform hover:scale-105 focus:outline-none"
-          >
-            <img
-              src="/file_0000000086908211a64ccbcdb0f72060.png"
-              alt="गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत ई-बुक"
-              className="h-auto w-full object-cover"
-            />
-          </button>
-          <div className="min-w-0 flex-1 text-center sm:text-left">
-            <p className="text-xs font-bold uppercase tracking-wider text-gold">
-              {t(text('तुमच्या फार्मची ज्ञानसाथ', 'आपके फार्म का ज्ञान साथी', 'YOUR FARMING COMPANION'))}
-            </p>
-            <h3 className="mt-1 text-lg font-bold text-primary">
-              {t(text('गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत', 'देशी पोल्ट्री: शुरुआत से बिक्री तक', 'Desi poultry: from zero to sales'))}
-            </h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {t(text('१५ धडे · संपूर्ण मार्गदर्शिका (PDF)', '15 अध्याय · संपूर्ण गाइड (PDF)', '15 chapters · complete guide (PDF)'))}
-            </p>
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-4 sm:justify-start">
-              <span className="text-2xl font-bold text-primary">₹{FARM_OFFER.ebook}</span>
-              <Button type="button" variant="outline" size="sm" onClick={() => setShowEbookDemo(true)}>
-                {t(text('ई-बुकची झलक पहा (Free Demo)', 'ई-बुक की झलक देखें', 'Preview E-book Demo'))}
-                <ArrowRight className="ml-1 size-4" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      
     </div>
 
-    {/* ई-बुक डेमो प्रीव्ह्यू पॉप-अप (Modal) */}
-    {showEbookDemo && (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-        <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-border bg-card p-6 shadow-2xl">
-          <button
-            type="button"
-            onClick={() => setShowEbookDemo(false)}
-            aria-label="बंद करा"
-            className="absolute right-4 top-4 rounded-full bg-muted p-2 text-muted-foreground hover:text-primary"
-          >
-            <X className="size-5" />
-          </button>
-
-          <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
-            <img
-              src="/file_0000000086908211a64ccbcdb0f72060.png"
-              alt="E-book Cover"
-              className="mx-auto w-24 rounded-lg border border-border shadow sm:mx-0"
-            />
-            <div>
-              <span className="rounded-full bg-gold/20 px-3 py-1 text-xs font-bold text-primary">
-                ई-बुक मोफत झलक (Free Preview)
-              </span>
-              <h3 className="mt-2 text-xl font-bold text-primary">
-                गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत
-              </h3>
-              <p className="mt-1 text-xs text-muted-foreground">
-                खालील अनुक्रमणिकेतील पहिले प्रकरण मोफत वाचा. संपूर्ण १५ प्रकरणे वाचण्यासाठी ई-बुक खरेदी करा.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-4 rounded-lg border border-gold/40 bg-secondary/40 p-4">
-            <p className="text-xs font-bold text-primary">📖 प्रकरण १ (मोफत झलक):</p>
-            <p className="mt-1 text-sm leading-relaxed text-foreground">
-              गावरान कुक्कुटपालन हा कमी भांडवलात सुरू करता येणारा अत्यंत फायदेशीर जोडधंदा आहे. पारंपारिक पद्धतीऐवजी योग्य लसीकरण, संतुलित खाद्य आणि दैनंदिन नोंदी ठेवल्यास मरतुक कमी होऊन नफा दुप्पट होऊ शकतो...
-            </p>
-          </div>
-
-          <div className="mt-5">
-            <h4 className="text-sm font-bold text-primary">अनुक्रमणिका (१५ प्रकरणे):</h4>
-            <ul className="mt-2 divide-y divide-border rounded-lg border border-border bg-background text-sm">
-              {ebookChapters.map((ch) => (
-                <li key={ch.num} className="flex items-center justify-between gap-3 px-3.5 py-2.5">
-                  <span className={ch.free ? 'font-semibold text-primary' : 'text-muted-foreground'}>
-                    {ch.num}. {ch.title}
-                  </span>
-                  {ch.free ? (
-                    <span className="shrink-0 rounded bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">
-                      मोफत झलक
-                    </span>
-                  ) : (
-                    <Lock className="size-4 shrink-0 text-gold" />
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
-            <div>
-              <p className="text-xs text-muted-foreground">संपूर्ण १५ प्रकरणे (PDF)</p>
-              <p className="text-2xl font-bold text-primary">₹{FARM_OFFER.ebook}</p>
-            </div>
-            <Button asChild variant="farm" size="lg">
-              <a href={EBOOK_PAYMENT_URL} target="_blank" rel="noopener noreferrer">
-                संपूर्ण ई-बुक खरेदी करा — ₹{FARM_OFFER.ebook}
-                <ArrowRight />
-              </a>
-            </Button>
-          </div>
-        </div>
-      </div>
-    )}
   </section>;
 }
 

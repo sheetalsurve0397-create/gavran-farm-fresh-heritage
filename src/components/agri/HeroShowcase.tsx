@@ -2,7 +2,7 @@ import { ArrowRight, Headphones, Leaf, MonitorSmartphone, Play, ShieldCheck, Spr
 import { Button } from '@/components/ui/button';
 import { text } from '@/lib/agri-content';
 import { useLang, useT } from '@/lib/i18n';
-import { EBOOK_PAYMENT_URL, whatsappLink } from '@/lib/site';
+import { whatsappLink } from '@/lib/site';
 import farmPhoto from '@/assets/hero-desi-poultry.jpg';
 
 const trustItems = [
@@ -40,9 +40,9 @@ export function HeroShowcase() {
        <Button asChild variant="gold" size="xl">
          <a href="#dashboard"><Play fill="currentColor" />{t(text('डेमो पहा', 'डेमो देखें', 'Watch the demo'))}</a>
        </Button>
-       <Button asChild variant="pineOutline" size="xl">
-         <a href={EBOOK_PAYMENT_URL} target="_blank" rel="noopener noreferrer">{t(text('ई-बुक खरेदी करा (₹75)', 'ई-बुक खरीदें (₹75)', 'Buy E-book (₹75)'))}<ArrowRight /></a>
-       </Button>
+        <Button asChild variant="pineOutline" size="xl">
+          <a href="#ebook">{t(text('ई-बुक पहा (₹99)', 'ई-बुक देखें (₹99)', 'View E-book (₹99)'))}<ArrowRight /></a>
+        </Button>
      </div>
         <p className="mt-5 text-sm text-forest-foreground/65">
           {t(text('मोफत इंटरॲक्टिव्ह डेमो · कोणतेही पेमेंट आवश्यक नाही', 'मुफ़्त इंटरैक्टिव डेमो · कोई भुगतान आवश्यक नहीं', 'Free interactive demo · no payment required'))}

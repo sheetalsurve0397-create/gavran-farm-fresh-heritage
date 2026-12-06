@@ -338,16 +338,12 @@ progress::-moz-progress-bar { background: var(--primary); }
 /* Executive SaaS presentation, using the shared semantic palette. */
 .header-nav-link { padding: 10px 9px; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--muted-foreground); border-radius: 4px; }
 .header-nav-link:hover { color: var(--primary); background: var(--secondary); }
-.dashboard-stage { position: relative; margin-bottom: 215px; }
+.dashboard-stage { position: relative; }
 .dashboard-window { padding-bottom: 32px; }
 .laptop-base { position: relative; width: calc(100% + 24px); height: 15px; margin-left: -12px; background: var(--border); border-radius: 0 0 14px 14px; box-shadow: var(--shadow-soft); }
 .laptop-base::after { content: ''; display: block; width: 120px; height: 5px; margin-inline: auto; border-radius: 0 0 6px 6px; background: var(--muted-foreground); opacity: .3; }
-.dashboard-ebook { position: absolute; right: 32px; bottom: -195px; display: grid; grid-template-columns: 115px 1fr; gap: 22px; align-items: center; width: 355px; padding: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); box-shadow: var(--shadow-lift); }
-.mini-ebook-cover { min-height: 178px; padding: 15px 12px; border-left: 5px solid var(--gold); border-radius: 2px 5px 5px 2px; background: var(--forest); color: var(--forest-foreground); transform: perspective(600px) rotateY(-10deg) rotateZ(-3deg); box-shadow: var(--shadow-soft); }
 @media(max-width:767px) {
  .header-nav-link { white-space: normal; }
- .dashboard-stage { margin-bottom: 0; }
  .dashboard-window { padding-bottom: 0; }
  .laptop-base { display: none; }
- .dashboard-ebook { position: relative; right: auto; bottom: auto; margin: 24px auto 0; width: min(100%, 355px); gap: 16px; }
 }

@@ -41,7 +41,7 @@ function Guide() {
               <p className="mt-3 text-muted-foreground">{t(chapter.intro)}</p>
               <ul className="mt-4 list-disc space-y-1 pl-5">{chapter.points.map((point) => <li key={point.en}>{t(point)}</li>)}</ul>
               <p className="mt-4 rounded bg-secondary/60 p-3 text-sm font-semibold text-primary">{t(chapter.task)}</p>
-            </> : <p className="mt-3 text-sm text-muted-foreground">{t(text('हे प्रकरण वाचण्यासाठी वरील बटणावरून संपूर्ण १५ प्रकरणांचे ई-बुक (₹७५) खरेदी करा किंवा वार्षिक प्लॅन (₹७९९) घ्या.', 'यह अध्याय पढ़ने के लिए ऊपर दिए गए बटन से संपूर्ण 15 अध्यायों की ई-बुक (₹75) खरीदें।', 'Purchase the full 15-chapter E-book (₹75) above to unlock and read this chapter.'))}</p>}
+            </> : <p className="mt-3 text-sm text-muted-foreground">{t(text('हे प्रकरण वाचण्यासाठी वरील बटणावरून १५ धडे व ५० पानांचे संपूर्ण ई-बुक (₹९९) खरेदी करा किंवा वार्षिक प्लॅन (₹७९९) घ्या.', 'यह अध्याय पढ़ने के लिए ऊपर दिए गए बटन से 15 अध्यायों और 50 पेज की संपूर्ण ई-बुक (₹99) खरीदें।', 'Purchase the full 15-chapter, 50-page E-book (₹99) above to unlock and read this chapter.'))}</p>}
           </article>;
         })}
       </div>

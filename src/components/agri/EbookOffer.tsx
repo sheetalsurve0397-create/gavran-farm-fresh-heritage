@@ -5,9 +5,13 @@ import { useT } from '@/lib/i18n';
 import { EBOOK_PAYMENT_URL, FARM_OFFER } from '@/lib/site';
 
 export function EbookOffer() {
- const t = useT();
- return <div className="my-8 flex flex-wrap items-center justify-between gap-5 border-y border-border bg-secondary/40 px-5 py-6">
- <div><p className="agri-kicker">{t(text('विशेष लाँच ऑफर','विशेष लॉन्च ऑफ़र','SPECIAL LAUNCH OFFER'))}</p><p className="mt-2 text-lg font-semibold text-primary">{t(text('१५ प्रकरणे · 01–05 / 06–10 / 11–15','15 अध्याय · 01–05 / 06–10 / 11–15','15 chapters · 01–05 / 06–10 / 11–15'))}</p><p className="mt-1 text-muted-foreground"><s>₹{FARM_OFFER.ebookOriginal}</s> <span className="ml-2 font-bold text-primary">₹{FARM_OFFER.ebook}</span></p></div>
- <Button asChild variant="gold" size="xl"><a href={EBOOK_PAYMENT_URL} target="_blank" rel="noopener noreferrer"><BookOpen/>{t(text('E-Book खरेदी करा — फक्त ₹७५','E-Book खरीदें — केवल ₹75','Buy E-Book — only ₹75'))}<ArrowUpRight/></a></Button>
- </div>;
+  const t = useT();
+  return <div className="my-8 flex flex-wrap items-center justify-between gap-5 border-y border-border bg-secondary/40 px-5 py-6">
+    <div>
+      <p className="agri-kicker">{t(text('गावरान कुक्कुटपालन ई-बुक', 'देशी पोल्ट्री ई-बुक', 'DESI POULTRY E-BOOK'))}</p>
+      <p className="mt-2 text-lg font-semibold text-primary">{t(text('१५ धडे · ५० पानांची संपूर्ण सखोल मार्गदर्शिका (PDF)', '15 अध्याय · 50 पेज की संपूर्ण विस्तृत गाइड (PDF)', '15 chapters · a complete, in-depth 50-page guide (PDF)'))}</p>
+      <p className="mt-1 text-muted-foreground"><s>₹{FARM_OFFER.ebookOriginal}</s> <span className="ml-2 font-bold text-primary">₹{FARM_OFFER.ebook}</span></p>
+    </div>
+    <Button asChild variant="gold" size="xl"><a href={EBOOK_PAYMENT_URL} target="_blank" rel="noopener noreferrer"><BookOpen/>{t(text('E-Book खरेदी करा — ₹९९', 'E-Book खरीदें — ₹99', 'Buy E-Book — ₹99'))}<ArrowUpRight/></a></Button>
+  </div>;
 }
